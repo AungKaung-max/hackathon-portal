@@ -1,57 +1,157 @@
-import { AppShell, Group, Stack, Text, UnstyledButton } from "@mantine/core";
-import { CalendarClock, ClipboardCheck, LayoutDashboard, Users } from "lucide-react";
+import React from "react";
+import {
+  AppShell,
+  Group,
+  Stack,
+  Text,
+  UnstyledButton,
+  Box,
+  rem,
+  useMantineTheme,
+} from "@mantine/core";
+import {
+  CalendarClock,
+  GraduationCap,
+  LayoutDashboard,
+  Users,
+} from "lucide-react";
 import { Link, Outlet, useLocation } from "react-router-dom";
 
 const data = [
   { link: "/", label: "Dashboard", icon: LayoutDashboard },
   { link: "/groups", label: "Groups", icon: Users },
   { link: "/sessions", label: "Sessions", icon: CalendarClock },
-  { link: "/attendance", label: "Attendance", icon: ClipboardCheck },
+  { link: "/students", label: "Students", icon: GraduationCap },
 ];
 
 export function Layout() {
   const location = useLocation();
+  const theme = useMantineTheme();
 
-  // const links = data.map((item) => (
-  //   <UnstyledButton
-  //     component={Link}
-  //     to={item.link}
-  //     key={item.label}
-  //     data-active={location.pathname === item.link || undefined}
-  //     style={(theme) => ({
-  //       display: 'flex',
-  //       alignItems: 'center',
-  //       textDecoration: 'none',
-  //       fontSize: theme.fontSizes.sm,
-  //       color: 'white',
-  //       padding: `${theme.spacing.xs} ${theme.spacing.sm}`,
-  //       borderRadius: theme.radius.sm,
-  //       fontWeight: 500,
-  //       '&:hover': { backgroundColor: 'rgba(255, 255, 255, 0.1)' },
-  //       '&[data-active]': { backgroundColor: theme.colors.blue[7] },
-  //     })}
-  //   </UnstyledButton>
-  // ))
+  const links = data.map((item) => {
+    const isActive =
+      item.link === "/"
+        ? location.pathname === "/"
+        : location.pathname.startsWith(item.link);
+
+    return (
+      <UnstyledButton
+        component={Link}
+        to={item.link}
+        key={item.label}
+        style={{
+          display: "flex",
+          alignItems: "center",
+          textDecoration: "none",
+          fontSize: theme.fontSizes.sm,
+          color: isActive ? theme.colors.indigo[7] : theme.colors.gray[7],
+          padding: `${rem(10)} ${theme.spacing.sm}`,
+          borderRadius: theme.radius.md,
+          fontWeight: isActive ? "600" : "500",
+          transition: "all 0.15s ease",
+          backgroundColor: isActive ? theme.colors.indigo[0] : "transparent",
+        }}
+        onMouseEnter={(e) => {
+          if (!isActive) {
+            e.currentTarget.style.backgroundColor = theme.colors.gray[0];
+            e.currentTarget.style.color = theme.black;
+          }
+        }}
+        onMouseLeave={(e) => {
+          if (!isActive) {
+            e.currentTarget.style.backgroundColor = "transparent";
+            e.currentTarget.style.color = theme.colors.gray[7];
+          }
+        }}
+      >
+        <item.icon
+          size={18}
+          strokeWidth={isActive ? 2.5 : 2}
+          style={{
+            marginRight: rem(12),
+            color: isActive ? theme.colors.indigo[6] : theme.colors.gray[5],
+            transition: "color 0.2s ease",
+          }}
+        />
+        <span>{item.label}</span>
+      </UnstyledButton>
+    );
+  });
 
   return (
     <AppShell
       header={{ height: 60 }}
-      navbar={{ width: 240, breakpoint: "sm" }}
+      navbar={{ width: 260, breakpoint: "sm" }}
       padding="md"
     >
-      <AppShell.Header p="md">
-        <Group justify="space-between">
-          <Text fw={700} size="lg">School Dashboard</Text>
-          <Text size="sm" c="dimmed">Teacher</Text>
+      <AppShell.Header
+        p="md"
+        style={{
+          borderBottom: `1px solid ${theme.colors.gray[2]}`,
+          background: "#fff",
+        }}
+      >
+        <Group justify="space-between" h="100%">
+          <Group gap="xs">
+            <Text
+              fw={800}
+              size="lg"
+              c="indigo.7" 
+              style={{ letterSpacing: "-0.5px" }}
+            >
+              SchoolAttend
+            </Text>
+          </Group>
+          <Group gap="md">
+            <Box style={{ textAlign: "right" }}>
+              <Text size="sm" fw={600}>
+                Dr. Harrison
+              </Text>
+              <Text size="xs" c="dimmed">
+                Administrator
+              </Text>
+            </Box>
+            <Box
+              w={36}
+              h={36}
+              bg="gray.1"
+              style={{
+                borderRadius: "50%",
+                overflow: "hidden",
+                border: `1px solid ${theme.colors.gray[2]}`,
+              }}
+            >
+              <img src="https://picsum.photos/seed/admin/40/40" alt="Avatar" />
+            </Box>
+          </Group>
         </Group>
       </AppShell.Header>
 
-      <AppShell.Navbar p="md" bg="#2C3E50">
-        {/* <Stack gap={4}>{links}</Stack> */}
+      <AppShell.Navbar
+        p="md"
+        bg="white"
+        style={{ borderRight: `1px solid ${theme.colors.gray[2]}` }}
+      >
+        <Stack gap={4}>
+          <Text
+            size="xs"
+            fw={700}
+            c="dimmed"
+            tt="uppercase"
+            mb={10}
+            px="xs"
+            style={{ letterSpacing: "0.5px" }}
+          >
+            Menu
+          </Text>
+          {links}
+        </Stack>
       </AppShell.Navbar>
 
-      <AppShell.Main bg="#F8F9FA" display="flex" style={{ flexDirection: "column" }}>
-        <Outlet />
+      <AppShell.Main bg="#FBFBFE">
+        <Box p="md" >
+          <Outlet />
+        </Box>
       </AppShell.Main>
     </AppShell>
   );

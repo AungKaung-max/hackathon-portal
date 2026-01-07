@@ -6,14 +6,13 @@ import { Layout } from "./layouts/layout";
 
 function Router() {
   return (
-    <MemoryRouter>
-      <Routes>
-        <Route element={<Layout />}>
-
-          <Route path="/" element={<Home />} />
-        </Route>
-      </Routes>
-    </MemoryRouter>
+   <Routes>
+      <Route element={<Layout/>}>
+        <Route path="/" element={<Home />} />
+      
+      </Route>
+      {/* <Route path="*" element={<Navigate to="/" replace />} /> */}
+    </Routes>
   );
 }
 
