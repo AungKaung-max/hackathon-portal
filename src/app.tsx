@@ -1,6 +1,14 @@
+import "@mantine/core/styles.css";
+import { MantineProvider } from "@mantine/core";
+
+import Router from "./router";
+
 function App() {
   return (
-    <h1>Hello World</h1>
+
+    <MantineProvider>
+      <Router />
+    </MantineProvider>
   );
 }
 

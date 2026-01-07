@@ -1,6 +1,8 @@
+import { Text } from "@mantine/core";
+
 function Home() {
   return (
-    <div>Home</div>
+    <Text size="md">Home</Text>
   );
 }
 
