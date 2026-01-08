@@ -74,10 +74,10 @@ function SessionCreateModal({
               category: values.category,
               date: values.date || "",
               deliveryType: values.deliveryType,
-              endTime: values.endTime,
+              endTime: values.endTime.concat(":00"),
               moduleLevel: values.moduleLevel,
               name: values.name,
-              startTime: values.startTime,
+              startTime: values.startTime.concat(":00"),
               team: values.team,
             };
             await createSession({
@@ -134,6 +134,7 @@ function SessionCreateModal({
 
         <Group grow>
           {/* for time and duration */}
+          
 
           <TimePicker
             label="Enter start Time"
