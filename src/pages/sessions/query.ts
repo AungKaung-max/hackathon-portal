@@ -1,6 +1,8 @@
 import { useMutation } from "@tanstack/react-query";
+
 import { createSession } from "@/services/sessions";
-import type { createSessionPayload } from "./create-session.schema";
+
+import type { createSessionPayload } from "./schema/create-session.schema";
 
 export function useCreateSessionMutation() {
   return useMutation({

@@ -8,6 +8,7 @@ import {
   UnstyledButton,
   useMantineTheme,
 } from "@mantine/core";
+import { Notifications } from "@mantine/notifications";
 import {
   CalendarClock,
   GraduationCap,
@@ -78,80 +79,84 @@ export function Layout() {
   });
 
   return (
-    <AppShell
-      header={{ height: 60 }}
-      navbar={{ width: 260, breakpoint: "xs" }}
-      padding="md"
-    >
-      <AppShell.Header
-        p="md"
-        style={{
-          borderBottom: `1px solid ${theme.colors.gray[2]}`,
-          background: "#fff",
-        }}
+    <>
+      <Notifications position="top-right" zIndex={10000} />
+
+      <AppShell
+        header={{ height: 60 }}
+        navbar={{ width: 260, breakpoint: "xs" }}
+        padding="md"
       >
-        <Group justify="space-between" h="100%">
-          <Group gap="xs">
+        <AppShell.Header
+          p="md"
+          style={{
+            borderBottom: `1px solid ${theme.colors.gray[2]}`,
+            background: "#fff",
+          }}
+        >
+          <Group justify="space-between" h="100%">
+            <Group gap="xs">
+              <Text
+                fw={800}
+                size="lg"
+                c="indigo.7"
+                style={{ letterSpacing: "-0.5px" }}
+              >
+                Appcube Hackathon Bootcamp
+              </Text>
+            </Group>
+            <Group gap="md">
+              <Box style={{ textAlign: "right" }}>
+                <Text size="sm" fw={600}>
+                  Dr. Harrison
+                </Text>
+                <Text size="xs" c="dimmed">
+                  Administrator
+                </Text>
+              </Box>
+              <Box
+                w={36}
+                h={36}
+                bg="gray.1"
+                style={{
+                  borderRadius: "50%",
+                  overflow: "hidden",
+                  border: `1px solid ${theme.colors.gray[2]}`,
+                }}
+              >
+                <img src="https://picsum.photos/seed/admin/40/40" alt="Avatar" />
+              </Box>
+            </Group>
+          </Group>
+        </AppShell.Header>
+
+        <AppShell.Navbar
+          p="md"
+          bg="white"
+          style={{ borderRight: `1px solid ${theme.colors.gray[2]}` }}
+        >
+          <Stack gap={4}>
             <Text
-              fw={800}
-              size="lg"
-              c="indigo.7"
-              style={{ letterSpacing: "-0.5px" }}
+              size="xs"
+              fw={700}
+              c="dimmed"
+              tt="uppercase"
+              mb={10}
+              px="xs"
+              style={{ letterSpacing: "0.5px" }}
             >
-              Appcube Hackathon Bootcamp
+              Menu
             </Text>
-          </Group>
-          <Group gap="md">
-            <Box style={{ textAlign: "right" }}>
-              <Text size="sm" fw={600}>
-                Dr. Harrison
-              </Text>
-              <Text size="xs" c="dimmed">
-                Administrator
-              </Text>
-            </Box>
-            <Box
-              w={36}
-              h={36}
-              bg="gray.1"
-              style={{
-                borderRadius: "50%",
-                overflow: "hidden",
-                border: `1px solid ${theme.colors.gray[2]}`,
-              }}
-            >
-              <img src="https://picsum.photos/seed/admin/40/40" alt="Avatar" />
-            </Box>
-          </Group>
-        </Group>
-      </AppShell.Header>
+            {links}
+          </Stack>
+        </AppShell.Navbar>
 
-      <AppShell.Navbar
-        p="md"
-        bg="white"
-        style={{ borderRight: `1px solid ${theme.colors.gray[2]}` }}
-      >
-        <Stack gap={4}>
-          <Text
-            size="xs"
-            fw={700}
-            c="dimmed"
-            tt="uppercase"
-            mb={10}
-            px="xs"
-            style={{ letterSpacing: "0.5px" }}
-          >
-            Menu
-          </Text>
-          {links}
-        </Stack>
-      </AppShell.Navbar>
-
-      <AppShell.Main bg="#FBFBFE">
-        <Box p="md">
-          <Outlet />
-        </Box>
-      </AppShell.Main>
-    </AppShell>
+        <AppShell.Main bg="#FBFBFE">
+          <Box p="md">
+            <Outlet />
+          </Box>
+        </AppShell.Main>
+      </AppShell>
+    </>
   );
 }

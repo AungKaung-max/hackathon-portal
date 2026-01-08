@@ -1,11 +1,13 @@
-import { useCreateSessionMutation } from "@/pages/sessions/query";
 import { Button, Group, Modal, Select, TextInput } from "@mantine/core";
 import { DatePickerInput, TimePicker } from "@mantine/dates";
 import { useForm } from "@mantine/form";
 import { Users } from "lucide-react";
 
-const getDayOfWeek = (dateString: string | null) => {
-  if (!dateString) return "";
+import { useCreateSessionMutation } from "@/pages/sessions/query";
+
+function getDayOfWeek(dateString: string | null) {
+  if (!dateString)
+    return "";
   const date = new Date(dateString);
   const days = [
     "Sunday",
@@ -17,7 +19,7 @@ const getDayOfWeek = (dateString: string | null) => {
     "Saturday",
   ];
   return days[date.getDay()];
-};
+}
 
 function SessionCreateModal({
   opened,
@@ -41,9 +43,9 @@ function SessionCreateModal({
     },
 
     validate: {
-      name: (value) =>
+      name: value =>
         value.length < 2 ? "Name must be at least 2 characters" : null,
-      date: (value) => (!value ? "Date is required" : null),
+      date: value => (!value ? "Date is required" : null),
     },
   });
 
@@ -84,7 +86,8 @@ function SessionCreateModal({
               ...payload,
             });
             handleClose();
-          } catch (error) {
+          }
+          catch (error) {
             console.error("Error creating session:", error);
           }
         })}
@@ -100,7 +103,8 @@ function SessionCreateModal({
               if (value) {
                 const dayOfWeek = getDayOfWeek(value);
                 form.setFieldValue("dayOfWeek", dayOfWeek);
-              } else {
+              }
+              else {
                 form.setFieldValue("dayOfWeek", "");
               }
             }}
@@ -114,7 +118,8 @@ function SessionCreateModal({
             key={form.key("dayOfWeek")}
             {...form.getInputProps("dayOfWeek")}
             readOnly
-          ></TextInput>
+          >
+          </TextInput>
         </Group>
         <TextInput
           mt="sm"
@@ -122,7 +127,8 @@ function SessionCreateModal({
           placeholder="Enter session title"
           key={form.key("name")}
           {...form.getInputProps("name")}
-        ></TextInput>
+        >
+        </TextInput>
 
         <TextInput
           mt="sm"
@@ -130,11 +136,11 @@ function SessionCreateModal({
           placeholder="e.g., Introduction, Basic Concepts"
           key={form.key("category")}
           {...form.getInputProps("category")}
-        ></TextInput>
+        >
+        </TextInput>
 
         <Group grow>
           {/* for time and duration */}
-          
 
           <TimePicker
             label="Enter start Time"
@@ -155,7 +161,8 @@ function SessionCreateModal({
             data={["Live", "Online"]}
             key={form.key("deliveryType")}
             {...form.getInputProps("deliveryType")}
-          ></Select>
+          >
+          </Select>
           <Select
             label="Team"
             placeholder="e.g., iLearning, Mini Apps / HW"
@@ -169,7 +176,8 @@ function SessionCreateModal({
             leftSection={<Users size={16} />}
             key={form.key("team")}
             {...form.getInputProps("team")}
-          ></Select>
+          >
+          </Select>
           {/* <TextInput
               label="Team"
               placeholder="e.g., iLearning, Mini Apps / HW"
@@ -185,7 +193,8 @@ function SessionCreateModal({
           data={["Introduction", "Final Project", "Advanced", "Practical"]}
           key={form.key("moduleLevel")}
           {...form.getInputProps("moduleLevel")}
-        ></Select>
+        >
+        </Select>
 
         <Group justify="flex-end" mt="md">
           <Button type="submit" loading={isPending}>

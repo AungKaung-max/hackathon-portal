@@ -1,0 +1,16 @@
+import type { GetAllStudentsResponse } from "@/pages/students/schema/get-all-students.schema";
+import type { UploadStudentsPayload } from "@/pages/students/schema/upload-students.schema";
+
+import { coreApiClient } from "@/libs/axios/core-api-client";
+
+export async function getAllStudents() {
+  const response = await coreApiClient.get<APIListResponse<GetAllStudentsResponse>>("/students");
+  return response.data.result;
+}
+
+export async function uploadStudentsByBatch(payload: UploadStudentsPayload[]) {
+  const response = await coreApiClient.post<APIMessageResponse>("/students/create-by-batch", {
+    groups: payload,
+  });
+  return response.data;
+}

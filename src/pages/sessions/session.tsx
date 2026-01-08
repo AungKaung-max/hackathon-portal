@@ -10,11 +10,9 @@ import {
   SimpleGrid,
   Stack,
   Text,
-  Title
+  Title,
 } from "@mantine/core";
 import { useDisclosure } from "@mantine/hooks";
-
-import SessionCreateModal from "@/components/session-create-modal";
 import {
   BookOpen,
   Calendar,
@@ -29,7 +27,7 @@ import {
   Video,
 } from "lucide-react";
 
-
+import SessionCreateModal from "@/components/session-create-modal";
 
 const scheduleData = [
   {
@@ -113,18 +111,15 @@ const scheduleData = [
 ];
 
 function Session() {
-  
   const [opened, { open, close }] = useDisclosure(false);
- 
 
-
-  const allSessions = scheduleData.flatMap((dayData) =>
-    dayData.sessions.map((session) => ({
+  const allSessions = scheduleData.flatMap(dayData =>
+    dayData.sessions.map(session => ({
       ...session,
       day: dayData.day,
       date: dayData.date,
       dayOfWeek: dayData.dayOfWeek,
-    }))
+    })),
   );
 
   return (
@@ -150,7 +145,7 @@ function Session() {
       </Group>
       {/* Sessions Grid */}
       <SimpleGrid cols={{ base: 1, sm: 2, lg: 3 }} spacing="lg">
-        {allSessions.map((session) => (
+        {allSessions.map(session => (
           <Card
             key={session.id}
             padding="lg"
@@ -181,7 +176,10 @@ function Session() {
                     style={{ color: "var(--mantine-color-gray-6)" }}
                   />
                   <Text size="sm" c="dimmed">
-                    {session.date} • {session.dayOfWeek}
+                    {session.date}
+                    {" "}
+                    •
+                    {session.dayOfWeek}
                   </Text>
                 </Group>
               </Stack>
@@ -193,11 +191,13 @@ function Session() {
                   size="sm"
                   radius="sm"
                   leftSection={
-                    session.deliveryType === "Live" ? (
-                      <PlayCircle size={12} style={{ marginRight: 4 }} />
-                    ) : (
-                      <Video size={12} style={{ marginRight: 4 }} />
-                    )
+                    session.deliveryType === "Live"
+                      ? (
+                          <PlayCircle size={12} style={{ marginRight: 4 }} />
+                        )
+                      : (
+                          <Video size={12} style={{ marginRight: 4 }} />
+                        )
                   }
                 >
                   {session.deliveryType}
@@ -313,7 +313,7 @@ function Session() {
           </Card>
         ))}
       </SimpleGrid>
-      {/* model over Layout for add session*/}
+      {/* model over Layout for add session */}
 
       <SessionCreateModal opened={opened} onClose={close} />
     </Stack>

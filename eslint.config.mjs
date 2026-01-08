@@ -14,6 +14,12 @@ export default antfu(
   },
   {
     rules: {
+      "style/jsx-max-props-per-line": [
+        "error",
+        {
+          maximum: 3,
+        },
+      ],
       "ts/no-redeclare": "off",
       "ts/consistent-type-definitions": ["error", "type"],
       "no-console": ["warn"],

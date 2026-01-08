@@ -1,5 +1,5 @@
-import { Badge, Box, Card, Grid, Group, Paper, Select, SimpleGrid, Stack, Text, Title, Tooltip } from "@mantine/core";
-import { Users, GraduationCap, CalendarCheck, TrendingUp, Clock } from 'lucide-react';
+import { Box, Card, Group, SimpleGrid, Stack, Text, Title } from "@mantine/core";
+import { CalendarCheck, GraduationCap, TrendingUp, Users } from "lucide-react";
 
 const stats = [
   { label: "Total Students", value: "1,240", icon: GraduationCap, color: "indigo" },
@@ -8,22 +8,32 @@ const stats = [
   { label: "Avg. Attendance", value: "84%", icon: TrendingUp, color: "orange" },
 ];
 
-
 function Home() {
   return (
     <Stack gap="xl">
-       <div>
+      <div>
         <Title order={2} mb={4}>Dashboard Overview</Title>
         <Text c="dimmed" size="sm">Welcome back, Newbee. Here is what's happening today.</Text>
       </div>
-      
+
       <SimpleGrid cols={{ base: 1, sm: 2, lg: 4 }} mb="xl">
         {stats.map((stat, idx) => (
-          // eslint-disable-next-line react/no-array-index-key
-          <Card key={idx} withBorder padding="lg" radius="md" style={{ transition: "transform 0.2s ease" }}>
+
+          <Card
+            key={idx}
+            withBorder
+            padding="lg"
+            radius="md"
+            style={{ transition: "transform 0.2s ease" }}
+          >
             <Group justify="space-between">
               <div>
-                <Text size="xs" c="dimmed" fw={700} tt="uppercase">
+                <Text
+                  size="xs"
+                  c="dimmed"
+                  fw={700}
+                  tt="uppercase"
+                >
                   {stat.label}
                 </Text>
                 <Text fw={700} size="xl">

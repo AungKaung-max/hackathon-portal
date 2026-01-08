@@ -53,17 +53,34 @@ function Groups() {
               // Subtle hover effect for better UX
               className="hover-card"
             >
-              <Text fw={600} size="lg" mb="sm" lineClamp={1}>
+              <Text
+                fw={600}
+                size="lg"
+                mb="sm"
+                lineClamp={1}
+              >
                 {item.name}
               </Text>
 
-              <Text size="sm" c="dimmed" mb="md" lineClamp={2}>
+              <Text
+                size="sm"
+                c="dimmed"
+                mb="md"
+                lineClamp={2}
+              >
                 Students Count:
                 {" "}
                 {item.studentsCount}
               </Text>
 
-              <Button onClick={() => navigate(`/groups/${item.id}`)} fullWidth variant="light" color="blue" mt="auto" radius="md">
+              <Button
+                onClick={() => navigate(`/groups/${item.id}`)}
+                fullWidth
+                variant="light"
+                color="blue"
+                mt="auto"
+                radius="md"
+              >
                 Open Details
               </Button>
             </Card>

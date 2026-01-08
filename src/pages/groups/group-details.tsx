@@ -1,4 +1,4 @@
-import { Avatar, Badge, Box, Button, Card, Center, Container, Divider, Group, Loader, Paper, ScrollArea, SimpleGrid, Stack, Table, Text, Title } from "@mantine/core";
+import { Avatar, Badge, Box, Button, Card, Center, Container, Group, Loader, Paper, SimpleGrid, Stack, Table, Text, Title } from "@mantine/core";
 import { ArrowLeft, GraduationCap, Mail, Phone, Users } from "lucide-react";
 import { useNavigate, useParams } from "react-router-dom";
 
@@ -13,7 +13,12 @@ function GroupDetails() {
 
   return (
     <Container size="md" py="xl">
-      <Button variant="transparent" mb="md" mr="lg" onClick={() => navigate(-1)}>
+      <Button
+        variant="transparent"
+        mb="md"
+        mr="lg"
+        onClick={() => navigate(-1)}
+      >
         <ArrowLeft size={20} style={{ marginRight: ".5rem" }} />
         Back
       </Button>
@@ -27,7 +32,13 @@ function GroupDetails() {
       {!isPending && data
         && (
           <>
-            <Paper withBorder p="xl" radius="md" mb="lg" bg="indigo.0">
+            <Paper
+              withBorder
+              p="xl"
+              radius="md"
+              mb="lg"
+              bg="indigo.0"
+            >
               <Group justify="space-between">
                 <Stack gap={4}>
                   <Title order={1} c="indigo.9">{data.name}</Title>
@@ -46,7 +57,12 @@ function GroupDetails() {
 
             <SimpleGrid cols={{ sm: 1 }} mb="lg">
               {/* 2. Teacher Info Section */}
-              <Card withBorder radius="md" p="lg" mb="lg">
+              <Card
+                withBorder
+                radius="md"
+                p="lg"
+                mb="lg"
+              >
                 <Group mb="lg" justify="space-between">
                   <Group gap="xs">
                     <GraduationCap size={20} color="var(--mantine-color-indigo-filled)" />
@@ -78,7 +94,12 @@ function GroupDetails() {
 
                       <Stack gap={2}>
                         <Text fw={600} size="md" lh={1.2}>{teacher.fullName}</Text>
-                        <Text size="xs" c="indigo.7" fw={700} tt="uppercase">
+                        <Text
+                          size="xs"
+                          c="indigo.7"
+                          fw={700}
+                          tt="uppercase"
+                        >
                           {teacher.position}
                         </Text>
                         <Text size="sm" c="dimmed" lineClamp={2}>
@@ -108,7 +129,12 @@ function GroupDetails() {
                   {data.students.length === 0 && (
                     <Table.Tr>
                       <Table.Td colSpan={3}>
-                        <Text c="gray.5" ta="center" my="lg" w="100%">
+                        <Text
+                          c="gray.5"
+                          ta="center"
+                          my="lg"
+                          w="100%"
+                        >
                           No Students Added Yet!
                         </Text>
                       </Table.Td>

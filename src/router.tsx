@@ -1,20 +1,22 @@
-import {  Navigate, Route, Routes } from "react-router-dom";
+import { Navigate, Route, Routes } from "react-router-dom";
 
+import { Layout } from "@/layouts/layout";
+import GroupDetails from "@/pages/groups/group-details";
+import Groups from "@/pages/groups/groups";
 import Home from "@/pages/home/home";
-
-import { Layout } from "./layouts/layout";
 import Session from "@/pages/sessions/session";
-import GroupDetails from "./pages/groups/group-details";
-import Groups from "./pages/groups/groups";
+import Students from "@/pages/students/students";
 
 function Router() {
   return (
     <Routes>
       <Route element={<Layout />}>
         <Route path="/" element={<Home />} />
-        <Route path="/sessions" element={<Session/>} />
+        <Route path="/sessions" element={<Session />} />
         <Route path="/groups" element={<Groups />} />
         <Route path="/groups/:id" element={<GroupDetails />} />
+
+        <Route path="/students" element={<Students />} />
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
