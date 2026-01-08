@@ -44,12 +44,12 @@ export function Layout() {
           alignItems: "center",
           textDecoration: "none",
           fontSize: theme.fontSizes.sm,
-          color: isActive ? theme.colors.indigo[7] : theme.colors.gray[7],
+          color: isActive ? theme.colors.blue[7] : theme.colors.gray[7],
           padding: `${rem(10)} ${theme.spacing.sm}`,
           borderRadius: theme.radius.md,
           fontWeight: isActive ? "600" : "500",
           transition: "all 0.15s ease",
-          backgroundColor: isActive ? theme.colors.indigo[0] : "transparent",
+          backgroundColor: isActive ? theme.colors.blue[0] : "transparent",
         }}
         onMouseEnter={(e) => {
           if (!isActive) {
@@ -96,7 +96,7 @@ export function Layout() {
             <Text
               fw={800}
               size="lg"
-              c="indigo.7" 
+              c="blue.7" 
               style={{ letterSpacing: "-0.5px" }}
             >
               SchoolAttend

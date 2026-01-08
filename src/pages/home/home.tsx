@@ -1,4 +1,4 @@
-import { Badge, Box, Card, Group, Paper, Select, SimpleGrid, Stack, Text, Title, Tooltip } from "@mantine/core";
+import { Badge, Box, Card, Grid, Group, Paper, Select, SimpleGrid, Stack, Text, Title, Tooltip } from "@mantine/core";
 import { Users, GraduationCap, CalendarCheck, TrendingUp, Clock } from 'lucide-react';
 
 const stats = [
@@ -8,10 +8,14 @@ const stats = [
   { label: 'Avg. Attendance', value: '84%', icon: TrendingUp, color: 'orange' },
 ];
 
+
 function Home() {
   return (
-    <Box>
-      <Title order={2} mb="xl" fw={700} c="slate.9">Dashboard Overview</Title>
+    <Stack gap="xl">
+       <div>
+        <Title order={2} mb={4}>Dashboard Overview</Title>
+        <Text c="dimmed" size="sm">Welcome back, Newbee. Here is what's happening today.</Text>
+      </div>
       
       <SimpleGrid cols={{ base: 1, sm: 2, lg: 4 }} mb="xl">
         {stats.map((stat, idx) => (
@@ -40,7 +44,7 @@ function Home() {
       {/* <SimpleGrid cols={{ base: 1, lg: 3 }} spacing="xl">
       
       </SimpleGrid> */}
-    </Box>
+    </Stack>
   );
 }
 
