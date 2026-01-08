@@ -3,7 +3,7 @@ import {  Navigate, Route, Routes } from "react-router-dom";
 import Home from "@/pages/home/home";
 
 import { Layout } from "./layouts/layout";
-import Session from "@/pages/home/session";
+import Session from "@/pages/sessions/session";
 import GroupDetails from "./pages/groups/group-details";
 import Groups from "./pages/groups/groups";
 

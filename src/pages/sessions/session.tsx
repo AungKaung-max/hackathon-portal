@@ -1,53 +1,35 @@
 import {
-  Title,
-  Text,
-  Group,
-  Stack,
+  ActionIcon,
+  Badge,
+  Box,
   Button,
   Card,
-  Badge,
-  SimpleGrid,
-  Box,
   Flex,
-  Modal,
-  ActionIcon,
+  Group,
   Menu,
-  TextInput,
-  Select,
+  SimpleGrid,
+  Stack,
+  Text,
+  Title
 } from "@mantine/core";
 import { useDisclosure } from "@mantine/hooks";
-import { DatePickerInput, TimePicker } from "@mantine/dates";
-import { useForm } from "@mantine/form";
-import { Envs } from "@/config/envs";
+
+import SessionCreateModal from "@/components/session-create-modal";
 import {
-  Plus,
+  BookOpen,
   Calendar,
   Clock,
+  Edit,
+  MoreVertical,
+  PlayCircle,
+  Plus,
+  Tag,
+  Trash2,
   Users,
   Video,
-  BookOpen,
-  PlayCircle,
-  Tag,
-  MoreVertical,
-  Trash2,
-  Edit,
 } from "lucide-react";
-import { useMemo } from "react";
 
-const getDayOfWeek = (dateString: string | null) => {
-  if (!dateString) return "";
-  const date = new Date(dateString);
-  const days = [
-    "Sunday",
-    "Monday",
-    "Tuesday",
-    "Wednesday",
-    "Thursday",
-    "Friday",
-    "Saturday",
-  ];
-  return days[date.getDay()];
-};
+
 
 const scheduleData = [
   {
@@ -130,32 +112,11 @@ const scheduleData = [
   },
 ];
 
-
 function Session() {
-  console.log("App ID:", Envs.VITE_APP_ID);
-
+  
   const [opened, { open, close }] = useDisclosure(false);
-  const form = useForm(useMemo(() => ({
-    mode: "uncontrolled",
-    initialValues: {
-      name: "",
-      date: null,
-      dayOfWeek: "",
-      startTime: "",
-      endTime: "",
-      category: "",
-      deliveryType: "",
-      team: "",
-      moduleLevel: "",
-    },
+ 
 
-    validate: {
-      name: (value) =>
-        value.length < 2 ? "Name must be at least 2 characters" : null,
-    },
-  }), []));
-
-  const dateProps = form.getInputProps("date");
 
   const allSessions = scheduleData.flatMap((dayData) =>
     dayData.sessions.map((session) => ({
@@ -354,121 +315,7 @@ function Session() {
       </SimpleGrid>
       {/* model over Layout for add session*/}
 
-      <Modal
-        opened={opened}
-        onClose={close}
-        title="Create New Session"
-        overlayProps={{
-          backgroundOpacity: 0.55,
-          blur: 3,
-        }}
-      >
-        {/* Modal content */}
-
-        <form onSubmit={form.onSubmit((values) => console.log(values))}>
-          <Group grow align="center">
-            <DatePickerInput
-              mt="sm"
-              label="Date"
-              placeholder="Pick date"
-              {...dateProps}
-              onChange={(value) => {
-                dateProps.onChange(value);
-                if (value) {
-                  const dayOfWeek = getDayOfWeek(value);
-                  form.setFieldValue("dayOfWeek", dayOfWeek);
-                } else {
-                  form.setFieldValue("dayOfWeek", "");
-                }
-              }}
-              required
-            />
-
-            <TextInput
-              mt="sm"
-              label="Day of Week"
-              placeholder="Select day"
-              key={form.key("dayOfWeek")}
-              {...form.getInputProps("dayOfWeek")}
-              readOnly
-            ></TextInput>
-          </Group>
-          <TextInput
-            mt="sm"
-            label="Session Name"
-            placeholder="Enter session title"
-            key={form.key("name")}
-            {...form.getInputProps("name")}
-          ></TextInput>
-
-          <TextInput
-            mt="sm"
-            label="Category"
-            placeholder="e.g., Introduction, Basic Concepts"
-            key={form.key("category")}
-            {...form.getInputProps("category")}
-          ></TextInput>
-
-          <Group grow>
-            {/* for time and duration */}
-
-            <TimePicker
-              label="Enter start Time"
-              key={form.key("startTime")}
-              {...form.getInputProps("startTime")}
-            />
-            <TimePicker
-              label="Enter end Time"
-              key={form.key("endTime")}
-              {...form.getInputProps("endTime")}
-            />
-          </Group>
-
-          <Group grow mt="sm">
-            <Select
-              label="Delivery Type"
-              placeholder="e.g., Live, Online"
-              data={["Live", "Online"]}
-              key={form.key("deliveryType")}  
-              {...form.getInputProps("deliveryType")}
-            ></Select>
-            <Select
-              label="Team"
-              placeholder="e.g., iLearning, Mini Apps / HW"
-              data={[
-                "iLearning",
-                "Mini Apps / HW",
-                "HW",
-                "Project Supervisor",
-                "Participants",
-              ]}
-               leftSection={<Users size={16} />}
-              key={form.key("team")}
-              value={form.key("team")}
-              {...form.getInputProps("team")}
-            ></Select>
-            {/* <TextInput
-              label="Team"
-              placeholder="e.g., iLearning, Mini Apps / HW"
-              required
-              leftSection={<Users size={16} />}
-            /> */}
-          </Group>
-
-          <Select
-            mt="sm"
-            label="Module Level"
-            placeholder="e.g., Introduction, Advanced"
-            data={["Introduction", "Final Project", "Advanced", "Practical"]}
-            key={form.key("moduleLevel")}
-            {...form.getInputProps("moduleLevel")}
-          ></Select>
-
-          <Group justify="flex-end" mt="md">
-            <Button type="submit">Submit</Button>
-          </Group>
-        </form>
-      </Modal>
+      <SessionCreateModal opened={opened} onClose={close} />
     </Stack>
   );
 }
