@@ -8,6 +8,6 @@ export async function requestToken() {
   formData.append("client_secret", Envs.VITE_CLIENT_SECRET);
   formData.append("grant_type", "client_credentials");
 
-  const response = await authApiClient.post("v1.0/oauth2/token", formData);
+  const response = await authApiClient.post("/oauth2/token", formData);
   return response.data;
 }
