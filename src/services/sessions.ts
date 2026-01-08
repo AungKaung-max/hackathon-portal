@@ -1,7 +1,13 @@
 import { coreApiClient } from "@/libs/axios/core-api-client";
 import type { createSessionPayload } from "@/pages/sessions/schema/create-session.schema";
+import type { ApiResponse } from "@/pages/sessions/schema/get-all-session.schema";
 
 export async function createSession(payload: createSessionPayload) {
     const response = await coreApiClient.post<APIDataResponse<any>>("/sessions/create", payload);
+    return response.data.result;
+}
+
+export async function getAllSessions() {
+    const response = await coreApiClient.get<APIListResponse<ApiResponse>>("/sessions/all");
     return response.data.result;
 }

@@ -1,4 +1,5 @@
 import { useCreateSessionMutation } from "@/pages/sessions/query";
+import { getAllSessions } from "@/services/sessions";
 import { Button, Group, Modal, Select, TextInput } from "@mantine/core";
 import { DatePickerInput, TimePicker } from "@mantine/dates";
 import { useForm } from "@mantine/form";
@@ -84,6 +85,7 @@ function SessionCreateModal({
               ...payload,
             });
             handleClose();
+            await getAllSessions();
           } catch (error) {
             console.error("Error creating session:", error);
           }
@@ -122,6 +124,7 @@ function SessionCreateModal({
           placeholder="Enter session title"
           key={form.key("name")}
           {...form.getInputProps("name")}
+          required
         ></TextInput>
 
         <TextInput
@@ -130,9 +133,10 @@ function SessionCreateModal({
           placeholder="e.g., Introduction, Basic Concepts"
           key={form.key("category")}
           {...form.getInputProps("category")}
+          required
         ></TextInput>
 
-        <Group grow>
+        <Group grow mt="sm">
           {/* for time and duration */}
           
 
@@ -140,11 +144,13 @@ function SessionCreateModal({
             label="Enter start Time"
             key={form.key("startTime")}
             {...form.getInputProps("startTime")}
+            required
           />
           <TimePicker
             label="Enter end Time"
             key={form.key("endTime")}
             {...form.getInputProps("endTime")}
+            required
           />
         </Group>
 
@@ -155,6 +161,7 @@ function SessionCreateModal({
             data={["Live", "Online"]}
             key={form.key("deliveryType")}
             {...form.getInputProps("deliveryType")}
+            required
           ></Select>
           <Select
             label="Team"
@@ -169,6 +176,7 @@ function SessionCreateModal({
             leftSection={<Users size={16} />}
             key={form.key("team")}
             {...form.getInputProps("team")}
+            required
           ></Select>
           {/* <TextInput
               label="Team"
@@ -185,6 +193,7 @@ function SessionCreateModal({
           data={["Introduction", "Final Project", "Advanced", "Practical"]}
           key={form.key("moduleLevel")}
           {...form.getInputProps("moduleLevel")}
+          required
         ></Select>
 
         <Group justify="flex-end" mt="md">

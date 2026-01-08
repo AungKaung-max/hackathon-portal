@@ -31,7 +31,7 @@ function Groups() {
       {isPending && (
         <Center style={{ flex: 1, minHeight: "60vh" }}>
           <Stack align="center" gap="sm">
-            <Loader color="indigo" size="xl" />
+            <Loader color="indigo" size="md" />
           </Stack>
         </Center>
       )}
