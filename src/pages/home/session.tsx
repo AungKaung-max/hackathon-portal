@@ -32,7 +32,7 @@ import {
   Trash2,
   Edit,
 } from "lucide-react";
-import { useEffect } from "react";
+import { useMemo } from "react";
 
 const getDayOfWeek = (dateString: string | null) => {
   if (!dateString) return "";
@@ -135,7 +135,7 @@ function Session() {
   console.log("App ID:", Envs.VITE_APP_ID);
 
   const [opened, { open, close }] = useDisclosure(false);
-  const form = useForm({
+  const form = useForm(useMemo(() => ({
     mode: "uncontrolled",
     initialValues: {
       name: "",
@@ -153,7 +153,7 @@ function Session() {
       name: (value) =>
         value.length < 2 ? "Name must be at least 2 characters" : null,
     },
-  });
+  }), []));
 
   const dateProps = form.getInputProps("date");
 
