@@ -1,12 +1,11 @@
-import React from "react";
 import {
   AppShell,
+  Box,
   Group,
+  rem,
   Stack,
   Text,
   UnstyledButton,
-  Box,
-  rem,
   useMantineTheme,
 } from "@mantine/core";
 import {
@@ -29,8 +28,8 @@ export function Layout() {
   const theme = useMantineTheme();
 
   const links = data.map((item) => {
-    const isActive =
-      item.link === "/"
+    const isActive
+      = item.link === "/"
         ? location.pathname === "/"
         : location.pathname.startsWith(item.link);
 
@@ -81,7 +80,7 @@ export function Layout() {
   return (
     <AppShell
       header={{ height: 60 }}
-      navbar={{ width: 260, breakpoint: "sm" }}
+      navbar={{ width: 260, breakpoint: "xs" }}
       padding="md"
     >
       <AppShell.Header
@@ -96,10 +95,10 @@ export function Layout() {
             <Text
               fw={800}
               size="lg"
-              c="blue.7" 
+              c="indigo.7"
               style={{ letterSpacing: "-0.5px" }}
             >
-              SchoolAttend
+              Appcube Hackathon Bootcamp
             </Text>
           </Group>
           <Group gap="md">
@@ -149,7 +148,7 @@ export function Layout() {
       </AppShell.Navbar>
 
       <AppShell.Main bg="#FBFBFE">
-        <Box p="md" >
+        <Box p="md">
           <Outlet />
         </Box>
       </AppShell.Main>

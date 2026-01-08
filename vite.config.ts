@@ -12,4 +12,18 @@ export default defineConfig({
       "@": path.resolve(__dirname, "./src"),
     },
   },
+  server: {
+    proxy: {
+      "/service": {
+        target: "https://wap.kbzpay.com",
+        changeOrigin: true,
+        secure: true,
+      },
+      "/baas": {
+        target: "https://wap.kbzpay.com",
+        changeOrigin: true,
+        secure: true,
+      },
+    },
+  },
 });
