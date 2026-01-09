@@ -11,5 +11,11 @@ declare global {
   export type APIListResponse<T> = APIBaseResponse & {
     result: T[];
   };
+
+  export type APIMessageResponse = APIBaseResponse & {
+    result: {
+      message: string;
+    };
+  };
 }
 export {};

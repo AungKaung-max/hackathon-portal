@@ -1,12 +1,14 @@
-import { useCreateSessionMutation } from "@/pages/sessions/query";
+
 import { getAllSessions } from "@/services/sessions";
 import { Button, Group, Modal, Select, TextInput } from "@mantine/core";
 import { DatePickerInput, TimePicker } from "@mantine/dates";
 import { useForm } from "@mantine/form";
 import { Users } from "lucide-react";
+import { useCreateSessionMutation } from "@/pages/sessions/query";
 
-const getDayOfWeek = (dateString: string | null) => {
-  if (!dateString) return "";
+function getDayOfWeek(dateString: string | null) {
+  if (!dateString)
+    return "";
   const date = new Date(dateString);
   const days = [
     "Sunday",
@@ -18,7 +20,7 @@ const getDayOfWeek = (dateString: string | null) => {
     "Saturday",
   ];
   return days[date.getDay()];
-};
+}
 
 function SessionCreateModal({
   opened,
@@ -42,9 +44,9 @@ function SessionCreateModal({
     },
 
     validate: {
-      name: (value) =>
+      name: value =>
         value.length < 2 ? "Name must be at least 2 characters" : null,
-      date: (value) => (!value ? "Date is required" : null),
+      date: value => (!value ? "Date is required" : null),
     },
   });
 
@@ -102,7 +104,8 @@ function SessionCreateModal({
               if (value) {
                 const dayOfWeek = getDayOfWeek(value);
                 form.setFieldValue("dayOfWeek", dayOfWeek);
-              } else {
+              }
+              else {
                 form.setFieldValue("dayOfWeek", "");
               }
             }}
@@ -116,7 +119,8 @@ function SessionCreateModal({
             key={form.key("dayOfWeek")}
             {...form.getInputProps("dayOfWeek")}
             readOnly
-          ></TextInput>
+          >
+          </TextInput>
         </Group>
         <TextInput
           mt="sm"
@@ -138,7 +142,6 @@ function SessionCreateModal({
 
         <Group grow mt="sm">
           {/* for time and duration */}
-          
 
           <TimePicker
             label="Enter start Time"

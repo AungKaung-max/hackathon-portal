@@ -1,32 +1,11 @@
-import { Avatar, Box, Button, Card, Center, Group, Loader, SimpleGrid, Stack, Table, Text, Title } from "@mantine/core";
+import { Avatar, Box, Card, Center, Group, Loader, Table, Text, Title } from "@mantine/core";
 
-// Example student data
-const students = [
-  {
-    id: "1",
-    fullName: "Aung Chan Sint",
-    email: "aungchan@example.com",
-    phoneNumber: "09794822870",
-    status: "studying",
-    base64: null,
-    imageName: null,
-    group: "Group A",
-    attendancePercentage: 70,
-  },
-  {
-    id: "2",
-    fullName: "Toe Toe",
-    email: "toe@example.com",
-    phoneNumber: "09503370329",
-    status: "studying",
-    base64: null,
-    imageName: null,
-    group: "Group B",
-    attendancePercentage: 85,
-  },
-];
+import CsvUploader from "@/components/csv-uploader";
+import { useGetAllStudents } from "@/pages/students/query";
 
 function Students() {
+  const { data, isPending } = useGetAllStudents();
+
   return (
     <Box>
       <Group justify="space-between" align="center" mb="lg">
@@ -34,9 +13,7 @@ function Students() {
           Students
         </Title>
 
-        <Button variant="filled">
-          + Add Student
-        </Button>
+        <CsvUploader />
       </Group>
 
       <Card p="xl" radius="md" withBorder>
@@ -53,7 +30,33 @@ function Students() {
             </Table.Tr>
           </Table.Thead>
           <Table.Tbody>
-            {students.map(student => (
+            {
+              isPending && (
+                <Table.Tr>
+                  <Table.Td colSpan={6}>
+                    <Center style={{ flex: 1, minHeight: "20vh" }}>
+                      <Loader color="indigo" size="xl" />
+                    </Center>
+                  </Table.Td>
+                </Table.Tr>
+              )
+            }
+
+            {data?.length === 0 && (
+              <Table.Tr>
+                <Table.Td colSpan={6}>
+                  <Text
+                    c="gray.5"
+                    ta="center"
+                    my="lg"
+                    w="100%"
+                  >
+                    No Students Found!
+                  </Text>
+                </Table.Td>
+              </Table.Tr>
+            )}
+            {!isPending && data?.map(student => (
               <Table.Tr key={student.id}>
                 <Table.Td>
                   <Group>

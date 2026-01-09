@@ -8,4 +8,3 @@ export type createSessionPayload = {
   startTime: string;
   team: string;
 };
-
