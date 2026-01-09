@@ -25,11 +25,7 @@ coreApiClient.interceptors.response.use(
   response => response,
   async (error) => {
     const originalRequest = error.config;
-<<<<<<< HEAD
-    if (error.response && error.response.status === 401 || error.response.status === 400) {
-=======
     if (error.response && (error.response.status === 401 || isUserDoesNotExistError(error))) {
->>>>>>> 58df88e3f077f637881e121f70999a4df50c6447
       originalRequest._retry = true;
       try {
         const data = await requestToken();

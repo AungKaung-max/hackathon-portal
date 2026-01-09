@@ -1,11 +1,11 @@
-import InstructorCreateModal from '@/components/instructor-create-modal';
-import { Button, Group, Stack, Title, Text } from '@mantine/core'
-import { useDisclosure } from '@mantine/hooks';
-import { Plus } from 'lucide-react'
+import CsvUploader from '@/components/csv-uploader';
+import { Group, Stack, Title, Text, Card, Table } from '@mantine/core'
+
+
 
 
 function Instructor() {
-  const [opened, { open, close }] = useDisclosure(false);
+  // const [opened, { open, close }] = useDisclosure(false);
   return (
     <Stack gap="xl">
        {/* Header */}
@@ -18,19 +18,10 @@ function Instructor() {
             Manage teaching staff and instructor information
           </Text>
         </div>
-        {/* <Button
-          leftSection={<Plus size={18} />}
-          variant="filled"
-          onClick={open}
-          // onClick={sessionModal.open}
-        >
-          Add Instructor
-        </Button> */}
-
+  
+        <CsvUploader />
       </Group>
 
-      {/* Instructor Create Modal */}
-      {/* <InstructorCreateModal opened={opened} onClose={close} /> */}
     </Stack>
   )
 }
