@@ -1,10 +1,21 @@
 import { Avatar, Box, Card, Center, Group, Loader, Table, Text, Title } from "@mantine/core";
+import { useState } from "react";
+
+import type { Student } from "@/components/student-details-modal";
 
 import CsvUploader from "@/components/csv-uploader";
+import { StudentDetailsModal } from "@/components/student-details-modal";
 import { useGetAllStudents } from "@/pages/students/query";
 
 function Students() {
   const { data, isPending } = useGetAllStudents();
+  const [studentDetailsModalOpen, setStudentDetailsModalOpen] = useState(false);
+  const [studentDetails, setStudentDetails] = useState<Student | null>(null);
+
+  const handleRowClick = (student: Student) => {
+    setStudentDetails(student);
+    setStudentDetailsModalOpen(true);
+  };
 
   return (
     <Box>
@@ -16,9 +27,11 @@ function Students() {
         <CsvUploader />
       </Group>
 
+      <StudentDetailsModal onClose={() => setStudentDetailsModalOpen(false)} opened={studentDetailsModalOpen} student={studentDetails} />
+
       <Card p="xl" radius="md" withBorder>
         <Title order={2} mb="lg">Students List</Title>
-        <Table>
+        <Table highlightOnHover>
           <Table.Thead>
             <Table.Tr>
               <Table.Th>Student</Table.Th>
@@ -57,7 +70,7 @@ function Students() {
               </Table.Tr>
             )}
             {!isPending && data?.map(student => (
-              <Table.Tr key={student.id}>
+              <Table.Tr key={student.id} onClick={() => handleRowClick(student)}>
                 <Table.Td>
                   <Group>
                     <Avatar src={student.base64} alt={student.imageName || student.id}>
