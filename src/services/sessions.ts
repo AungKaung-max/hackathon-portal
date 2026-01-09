@@ -12,3 +12,9 @@ export async function getAllSessions() {
     const response = await coreApiClient.get<APIListResponse<ApiResponse>>("/sessions/all");
     return response.data.result;
 }
+
+
+export async function getAttendSession({ sessionId }: { sessionId: string }) {
+    const response = await coreApiClient.post<APIDataResponse<any>>("/sessions/get", { sessionId });
+    return response.data.result;
+}

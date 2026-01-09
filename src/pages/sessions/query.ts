@@ -1,5 +1,5 @@
 import { useMutation, useQuery } from "@tanstack/react-query";
-import { createSession, getAllSessions } from "@/services/sessions";
+import { createSession, getAllSessions, getAttendSession } from "@/services/sessions";
 import type { createSessionPayload } from "./schema/create-session.schema";
 
 export function useCreateSessionMutation() {
@@ -19,5 +19,14 @@ export function useGetAllSessions() {
     queryFn: () => getAllSessions(),
     retry: 3,
   });
+}
 
+export function useAttendSession() {
+  return useMutation({
+    mutationFn: (sessionId: string) => getAttendSession({ sessionId }),
+    onSuccess: () => {
+      console.log("AttendSessionSuccess!");
+    },
+    onError: error => console.error("AttendSessionError: ", error),
+  });
 }
