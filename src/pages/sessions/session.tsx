@@ -1,5 +1,6 @@
 import {
   ActionIcon,
+  Avatar,
   Badge,
   Box,
   Button,
@@ -9,10 +10,13 @@ import {
   Group,
   Loader,
   Menu,
+  Paper,
+  Select,
   SimpleGrid,
   Stack,
   Text,
-  Title
+  Title,
+  Tooltip,
 } from "@mantine/core";
 import { useDisclosure } from "@mantine/hooks";
 
@@ -22,20 +26,25 @@ import {
   Calendar,
   Clock,
   Edit,
+  Filter,
   MoreVertical,
   PlayCircle,
   Plus,
   Tag,
   Trash2,
+  UserCheck,
   Users,
   Video,
 } from "lucide-react";
 import { useGetAllSessions } from "./query";
+import { useState } from "react";
+import AttendanceViewModal from "@/components/attendance-view-modal";
 
 function Session() {
-
-  const [opened, { open, close }] = useDisclosure(false);
+  const [openedSession, sessionModal] = useDisclosure(false);
+  const [openedAttendance, attendanceModal] = useDisclosure(false);
   const { data, isPending } = useGetAllSessions();
+  const [selectedDate, setSelectedDate] = useState<string | null>(null);
   let allSessions: any = [];
   if (data) {
     allSessions = data.flatMap((dayData) =>
@@ -48,6 +57,12 @@ function Session() {
     );
   }
 
+  const sessionDates = data ? Array.from(new Set(data.map((d) => d.date))) : [];
+
+  const filteredSessions =
+    !selectedDate || selectedDate === "all"
+      ? allSessions
+      : allSessions.filter((session: any) => session.date === selectedDate);
 
   return (
     <Stack gap="xl">
@@ -64,12 +79,39 @@ function Session() {
         <Button
           leftSection={<Plus size={18} />}
           variant="filled"
-          onClick={open}
+          onClick={sessionModal.open}
         >
           Add Session
         </Button>
       </Group>
-      {/* Sessions Grid */}
+
+      {/*filter bar */}
+      <Paper p="md" radius="md" withBorder>
+        <Group justify="space-between">
+          <Group>
+            <Filter size={20} color="blue" />
+            <Text fw={500}>Filter by Date</Text>
+          </Group>
+          <Group>
+            <Select
+              placeholder="Choose a date"
+              style={{ width: 200 }}
+              data={[
+                { value: "all", label: "All Dates" },
+                ...sessionDates.map((date) => ({ value: date, label: date })),
+              ]}
+              value={selectedDate}
+              onChange={setSelectedDate}
+              leftSection={<Calendar size={16} />}
+            />
+            <Badge color="blue" variant="light">
+              {filteredSessions.length}{" "}
+              {filteredSessions.length === 1 ? "Session" : "Sessions"}
+            </Badge>
+          </Group>
+        </Group>
+      </Paper>
+
       {/* loading */}
       {isPending && (
         <Center style={{ flex: 1, minHeight: "60vh" }}>
@@ -79,9 +121,11 @@ function Session() {
         </Center>
       )}
 
+      {/* Sessions Grid */}
+
       {!isPending && data && (
         <SimpleGrid cols={{ base: 1, sm: 2, lg: 3 }} spacing="lg">
-          {allSessions.map((session: any) => (
+          {filteredSessions.map((session: any) => (
             <Card
               key={session.id}
               padding="lg"
@@ -97,11 +141,7 @@ function Session() {
               {/* Top Section: Day, Date & Delivery Type */}
               <Flex justify="space-between" align="flex-start" mb="md">
                 <Stack gap={4}>
-                  <Badge
-                    size="sm"
-                    radius="sm"
-                    mb="md"
-                  >
+                  <Badge size="sm" radius="sm" mb="md">
                     {session.day}
                   </Badge>
                   <Group gap="xs" align="center">
@@ -118,7 +158,9 @@ function Session() {
                 <Flex gap="xs">
                   <Badge
                     color={session.deliveryType === "live" ? "red" : "blue"}
-                    variant={session.deliveryType === "live" ? "light" : "light"}
+                    variant={
+                      session.deliveryType === "live" ? "light" : "light"
+                    }
                     size="sm"
                     radius="sm"
                     leftSection={
@@ -174,7 +216,10 @@ function Session() {
 
               {/* Category Badge */}
               <Group mb="md" gap="xs">
-                <Tag size={14} style={{ color: "var(--mantine-color-blue-5)" }} />
+                <Tag
+                  size={14}
+                  style={{ color: "var(--mantine-color-blue-5)" }}
+                />
                 <Badge variant="light" size="sm" radius="sm">
                   {session.category}
                 </Badge>
@@ -238,16 +283,97 @@ function Session() {
                     </Text>
                   </Box>
                 </Group>
+                {/* Attendance Section */}
+                <Paper withBorder p="sm" radius="sm" mt="xs" bg="gray.0">
+                  <Group justify="space-between">
+                    <Group gap="xs">
+                      <UserCheck
+                        size={16}
+                        style={{ color: "var(--mantine-color-blue-5)" }}
+                      />
+                      <Text size="sm" fw={500}>
+                        Attendance
+                      </Text>
+                    </Group>
+                    <Group gap="xs">
+                      <Badge size="xs" color="green" variant="light">
+                        12 Present
+                      </Badge>
+                      <Badge size="xs" color="red" variant="light">
+                        3 Absent
+                      </Badge>
+                    </Group>
+                  </Group>
+
+                  {/* Student Avatars Preview */}
+                  <Group gap="xs" mt="xs">
+                    <Avatar
+                      size="sm"
+                      radius="xl"
+                      color="green"
+                      style={{
+                        border: "2px solid var(--mantine-color-green-6)",
+                        cursor: "pointer",
+                      }}
+                      onClick={attendanceModal.open}
+                    >
+                      JS
+                    </Avatar>
+                    <Avatar
+                      size="sm"
+                      radius="xl"
+                      color="green"
+                      style={{
+                        border: "2px solid var(--mantine-color-green-6)",
+                        cursor: "pointer",
+                      }}
+                    >
+                      MJ
+                    </Avatar>
+                    <Avatar
+                      size="sm"
+                      radius="xl"
+                      color="red"
+                      style={{
+                        border: "2px solid var(--mantine-color-red-6)",
+                        cursor: "pointer",
+                      }}
+                    >
+                      AL
+                    </Avatar>
+                    <Avatar
+                      size="sm"
+                      radius="xl"
+                      color="green"
+                      style={{
+                        border: "2px solid var(--mantine-color-green-6)",
+                        cursor: "pointer",
+                      }}
+                    >
+                      TW
+                    </Avatar>
+
+                    <Badge
+                      variant="subtle"
+                      size="sm"
+                      style={{ cursor: "pointer" }}
+                    >
+                      +2 more
+                    </Badge>
+                  </Group>
+                </Paper>
+                {/* Attendance Section*/}
               </Stack>
             </Card>
           ))}
         </SimpleGrid>
-
       )}
 
       {/* model over Layout for add session*/}
 
-      <SessionCreateModal opened={opened} onClose={close} />
+      <SessionCreateModal opened={openedSession} onClose={sessionModal.close} />
+
+      <AttendanceViewModal opened={openedAttendance} onClose={attendanceModal.close} />
     </Stack>
   );
 }

@@ -25,7 +25,7 @@ coreApiClient.interceptors.response.use(
   response => response,
   async (error) => {
     const originalRequest = error.config;
-    if (error.response && error.response.status === 401) {
+    if (error.response && error.response.status === 401 || error.response.status === 400) {
       originalRequest._retry = true;
       try {
         const data = await requestToken();
