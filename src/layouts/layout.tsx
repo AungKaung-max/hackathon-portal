@@ -1,12 +1,15 @@
 import {
   AppShell,
   Box,
+  Button,
   Group,
+  Menu,
   rem,
   Stack,
   Text,
   UnstyledButton,
   useMantineTheme,
+  Loader,
 } from "@mantine/core";
 import { Notifications } from "@mantine/notifications";
 import {
@@ -15,8 +18,10 @@ import {
   LayoutDashboard,
   UserCog,
   Users,
+  LogOut,
 } from "lucide-react";
-import { Link, Outlet, useLocation } from "react-router-dom";
+import { Link, Outlet, useLocation, useNavigate } from "react-router-dom";
+import { useState } from "react";
 
 const data = [
   { link: "/", label: "Dashboard", icon: LayoutDashboard },
@@ -29,6 +34,19 @@ const data = [
 export function Layout() {
   const location = useLocation();
   const theme = useMantineTheme();
+  const navigate = useNavigate();
+  const [logoutLoading, setLogoutLoading] = useState(false);
+
+  const handleLogout = () => {
+    setLogoutLoading(true);
+    
+    // Simulate API call or async operation
+    setTimeout(() => {
+      localStorage.removeItem("auth");
+      setLogoutLoading(false);
+      navigate("/login");
+    }, 1500); // 1.5 second delay to show loading
+  };
 
   const links = data.map((item) => {
     const isActive
@@ -116,18 +134,68 @@ export function Layout() {
                   Administrator
                 </Text>
               </Box>
-              <Box
-                w={36}
-                h={36}
-                bg="gray.1"
-                style={{
-                  borderRadius: "50%",
-                  overflow: "hidden",
-                  border: `1px solid ${theme.colors.gray[2]}`,
-                }}
-              >
-                <img src="https://picsum.photos/seed/admin/40/40" alt="Avatar" />
-              </Box>
+              
+              {/* Avatar Menu */}
+              <Menu width={200} shadow="md">
+                <Menu.Target>
+                  <Box
+                    w={36}
+                    h={36}
+                    bg="gray.1"
+                    style={{
+                      borderRadius: "50%",
+                      overflow: "hidden",
+                      border: `1px solid ${theme.colors.gray[2]}`,
+                      cursor: logoutLoading ? "not-allowed" : "pointer",
+                      position: "relative",
+                    }}
+                  >
+                    {logoutLoading ? (
+                      <Box
+                        style={{
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "center",
+                          height: "100%",
+                          width: "100%",
+                          background: theme.colors.gray[0],
+                        }}
+                      >
+                        <Loader size="sm" color="blue" />
+                      </Box>
+                    ) : (
+                      <img 
+                        src="https://picsum.photos/seed/admin/40/40" 
+                        alt="Avatar" 
+                        style={{ 
+                          width: "100%", 
+                          height: "100%",
+                          objectFit: "cover"
+                        }} 
+                      />
+                    )}
+                  </Box>
+                </Menu.Target>
+
+                <Menu.Dropdown>
+                  <Menu.Item
+                    leftSection={<LogOut size={16} />}
+                    onClick={handleLogout}
+                    disabled={logoutLoading}
+                    color={logoutLoading ? "gray" : "red"}
+                    style={{
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "space-between",
+                    }}
+                  >
+                    <span>Logout</span>
+                    {logoutLoading && (
+                      <Loader size="xs" color="red" style={{ marginLeft: "8px" }} />
+                    )}
+                  </Menu.Item>
+                </Menu.Dropdown>
+              </Menu>
             </Group>
           </Group>
         </AppShell.Header>
