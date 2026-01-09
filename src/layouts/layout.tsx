@@ -12,6 +12,7 @@ import {
   CalendarClock,
   GraduationCap,
   LayoutDashboard,
+  UserCog,
   Users,
 } from "lucide-react";
 import { Link, Outlet, useLocation } from "react-router-dom";
@@ -21,6 +22,7 @@ const data = [
   { link: "/groups", label: "Groups", icon: Users },
   { link: "/sessions", label: "Sessions", icon: CalendarClock },
   { link: "/students", label: "Students", icon: GraduationCap },
+  { link: "/instructors", label: "Instructors", icon: UserCog },
 ];
 
 export function Layout() {
