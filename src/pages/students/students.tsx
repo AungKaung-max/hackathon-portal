@@ -30,7 +30,6 @@ function Students() {
       <StudentDetailsModal onClose={() => setStudentDetailsModalOpen(false)} opened={studentDetailsModalOpen} student={studentDetails} />
 
       <Card p="xl" radius="md" withBorder>
-        <Title order={2} mb="lg">Students List</Title>
         <Table highlightOnHover>
           <Table.Thead>
             <Table.Tr>

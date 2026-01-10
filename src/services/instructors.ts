@@ -6,3 +6,17 @@ export async function getAllInstructors() {
   const response = await coreApiClient.get<APIListResponse<GetAllInstructorsResponse>>("/teachers");
   return response.data.result;
 }
+
+export async function updateInstructor(instructorId: string, payload: Partial<{
+  base64: string;
+  fullName: string;
+  position: string;
+  description: string;
+  groupId: string;
+}>) {
+  const response = await coreApiClient.post<APIMessageResponse>("/teachers/update", {
+    teacherId: instructorId,
+    payload,
+  });
+  return response.data;
+}

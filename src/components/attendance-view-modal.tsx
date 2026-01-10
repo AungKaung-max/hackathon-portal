@@ -1,17 +1,17 @@
 import {
   ActionIcon,
+  Avatar,
+  Badge,
   Button,
   Group,
   Modal,
   Paper,
   Stack,
   Table,
-  Tooltip,
-  Badge,
   Text,
-  Avatar,
+  Tooltip,
 } from "@mantine/core";
-import {  CheckCircle, Clock, Download, UserCheck, XCircle } from "lucide-react";
+import { CheckCircle, Clock, Download, UserCheck, XCircle } from "lucide-react";
 
 function AttendanceViewModal({
   opened,
@@ -25,12 +25,12 @@ function AttendanceViewModal({
     <Modal
       opened={opened}
       onClose={onClose}
-      title={
+      title={(
         <Group>
           <UserCheck size={20} />
           <Text fw={600}>Attendance List</Text>
         </Group>
-      }
+      )}
       size="xl"
       radius="md"
     >
@@ -42,21 +42,27 @@ function AttendanceViewModal({
               variant="light"
               leftSection={<CheckCircle size={12} />}
             >
-              Present: {/* presentCount */}
+              Present:
+              {" "}
+              {/* presentCount */}
             </Badge>
             <Badge
               color="red"
               variant="light"
               leftSection={<XCircle size={12} />}
             >
-              Absent: {/* absentCount */}
+              Absent:
+              {" "}
+              {/* absentCount */}
             </Badge>
             <Badge
               color="yellow"
               variant="light"
               leftSection={<Clock size={12} />}
             >
-              Late: {/* lateCount */}
+              Late:
+              {" "}
+              {/* lateCount */}
             </Badge>
           </Group>
           <Button
@@ -85,13 +91,21 @@ function AttendanceViewModal({
                 <Table.Td>
                   <Group gap="sm">
                     <Avatar size="sm" radius="xl">
-                      {/* student.avatar */}AK
+                      {/* student.avatar */}
+                      AK
                     </Avatar>
-                    <Text fw={500}>{/* student.name */}Aung Kaung</Text>
+                    <Text fw={500}>
+                      {/* student.name */}
+                      Aung Kaung
+                    </Text>
                   </Group>
                 </Table.Td>
                 <Table.Td>{/* student.email */}</Table.Td>
-                <Table.Td>{/* student.phone */} 0988345090</Table.Td>
+                <Table.Td>
+                  {/* student.phone */}
+                  {" "}
+                  0988345090
+                </Table.Td>
                 <Table.Td>
                   <Badge
                     // color={/* getStatusColor(student.status) */}

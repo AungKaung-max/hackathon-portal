@@ -16,7 +16,6 @@ import {
   Stack,
   Text,
   Title,
-  Tooltip,
 } from "@mantine/core";
 import { useDisclosure } from "@mantine/hooks";
 import {
@@ -34,10 +33,12 @@ import {
   Users,
   Video,
 } from "lucide-react";
-import { useGetAllSessions } from "./query";
 import { useState } from "react";
+
 import AttendanceViewModal from "@/components/attendance-view-modal";
 import SessionCreateModal from "@/components/session-create-modal";
+
+import { useGetAllSessions } from "./query";
 
 function Session() {
   const [openedSession, sessionModal] = useDisclosure(false);
@@ -46,20 +47,20 @@ function Session() {
   const [selectedDate, setSelectedDate] = useState<string | null>(null);
   let allSessions: any = [];
   if (data) {
-    allSessions = data.flatMap((dayData) =>
-      dayData.sessions.map((session) => ({
+    allSessions = data.flatMap(dayData =>
+      dayData.sessions.map(session => ({
         ...session,
         day: dayData.day,
         date: dayData.date,
         // dayOfWeek: dayData.dayOfWeek,
-      }))
+      })),
     );
   }
 
-  const sessionDates = data ? Array.from(new Set(data.map((d) => d.date))) : [];
+  const sessionDates = data ? Array.from(new Set(data.map(d => d.date))) : [];
 
-  const filteredSessions =
-    !selectedDate || selectedDate === "all"
+  const filteredSessions
+    = !selectedDate || selectedDate === "all"
       ? allSessions
       : allSessions.filter((session: any) => session.date === selectedDate);
 
@@ -84,7 +85,7 @@ function Session() {
         </Button>
       </Group>
 
-      {/*filter bar */}
+      {/* filter bar */}
       <Paper p="md" radius="md" withBorder>
         <Group justify="space-between">
           <Group>
@@ -97,14 +98,15 @@ function Session() {
               style={{ width: 200 }}
               data={[
                 { value: "all", label: "All Dates" },
-                ...sessionDates.map((date) => ({ value: date, label: date })),
+                ...sessionDates.map(date => ({ value: date, label: date })),
               ]}
               value={selectedDate}
               onChange={setSelectedDate}
               leftSection={<Calendar size={16} />}
             />
             <Badge color="blue" variant="light">
-              {filteredSessions.length}{" "}
+              {filteredSessions.length}
+              {" "}
               {filteredSessions.length === 1 ? "Session" : "Sessions"}
             </Badge>
           </Group>
@@ -149,7 +151,10 @@ function Session() {
                       style={{ color: "var(--mantine-color-gray-6)" }}
                     />
                     <Text size="sm" c="dimmed">
-                      {session.date} • {session.dayOfWeek}
+                      {session.date}
+                      {" "}
+                      •
+                      {session.dayOfWeek}
                     </Text>
                   </Group>
                 </Stack>
@@ -163,11 +168,13 @@ function Session() {
                     size="sm"
                     radius="sm"
                     leftSection={
-                      session.deliveryType === "live" ? (
-                        <PlayCircle size={12} style={{ marginRight: 4 }} />
-                      ) : (
-                        <Video size={12} style={{ marginRight: 4 }} />
-                      )
+                      session.deliveryType === "live"
+                        ? (
+                            <PlayCircle size={12} style={{ marginRight: 4 }} />
+                          )
+                        : (
+                            <Video size={12} style={{ marginRight: 4 }} />
+                          )
                     }
                   >
                     {session.deliveryType}
@@ -283,7 +290,13 @@ function Session() {
                   </Box>
                 </Group>
                 {/* Attendance Section */}
-                <Paper withBorder p="sm" radius="sm" mt="xs" bg="gray.0">
+                <Paper
+                  withBorder
+                  p="sm"
+                  radius="sm"
+                  mt="xs"
+                  bg="gray.0"
+                >
                   <Group justify="space-between">
                     <Group gap="xs">
                       <UserCheck
@@ -361,14 +374,14 @@ function Session() {
                     </Badge>
                   </Group>
                 </Paper>
-                {/* Attendance Section*/}
+                {/* Attendance Section */}
               </Stack>
             </Card>
           ))}
         </SimpleGrid>
       )}
 
-      {/* model over Layout for add session*/}
+      {/* model over Layout for add session */}
 
       <SessionCreateModal opened={openedSession} onClose={sessionModal.close} />
 

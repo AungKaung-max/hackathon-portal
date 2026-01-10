@@ -14,3 +14,18 @@ export async function uploadStudentsByBatch(payload: UploadStudentsPayload[]) {
   });
   return response.data;
 }
+
+export async function updateStudent(studentId: string, payload: Partial<{
+  base64: string;
+  fullName: string;
+  email: string;
+  phoneNumber: string;
+  status: string;
+  groupId: string;
+}>) {
+  const response = await coreApiClient.post<APIMessageResponse>("/students/update", {
+    studentId,
+    payload,
+  });
+  return response.data;
+}

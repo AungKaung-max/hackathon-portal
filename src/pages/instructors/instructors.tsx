@@ -1,29 +1,91 @@
-import CsvUploader from '@/components/csv-uploader';
-import { Group, Stack, Title, Text, Card, Table } from '@mantine/core'
+import { Avatar, Box, Card, Center, Group, Loader, Table, Text, Title } from "@mantine/core";
+import { useDisclosure } from "@mantine/hooks";
+import { useState } from "react";
 
+import type { GetAllInstructorsResponse } from "@/pages/instructors/schema/get-all-instructors.schema";
 
+import CsvUploader from "@/components/csv-uploader";
+import InstructorDetailsModal from "@/components/instructor-details-modal";
+import { useGetAllInstructors } from "@/pages/instructors/query";
 
+function Instructors() {
+  const { data, isPending } = useGetAllInstructors();
+  const [opened, { open, close }] = useDisclosure(false);
+  const [selectedInstructor, setSelectedInstructor] = useState<GetAllInstructorsResponse | null>(null);
 
-function Instructor() {
-  // const [opened, { open, close }] = useDisclosure(false);
+  const handleRowClick = (instructor: GetAllInstructorsResponse) => {
+    setSelectedInstructor(instructor);
+    open();
+  };
+
+  const isEmpty = !isPending && (!data || data.length === 0);
+
   return (
-    <Stack gap="xl">
-       {/* Header */}
-      <Group justify="space-between" align="flex-start">
-        <div>
-          <Title order={2} fw={700} c="slate.9">
-            Instructor
-          </Title>
-          <Text c="dimmed" size="sm">
-            Manage teaching staff and instructor information
-          </Text>
-        </div>
-  
+    <Box>
+      <Group justify="space-between" align="center" mb="lg">
+        <Title order={2} fw={700} c="slate.9">
+          Instructors
+        </Title>
         <CsvUploader />
       </Group>
 
-    </Stack>
-  )
+      <Card p="xl" radius="md" withBorder>
+        <Table>
+          <Table.Thead>
+            <Table.Tr>
+              <Table.Th>Instructor</Table.Th>
+              <Table.Th>Position</Table.Th>
+              <Table.Th>Description</Table.Th>
+              <Table.Th>Group</Table.Th>
+            </Table.Tr>
+          </Table.Thead>
+          <Table.Tbody>
+            {isPending && (
+              <Table.Tr>
+                <Table.Td colSpan={4}>
+                  <Center style={{ flex: 1, minHeight: "20vh" }}>
+                    <Loader color="indigo" size="xl" />
+                  </Center>
+                </Table.Td>
+              </Table.Tr>
+            )}
+
+            {isEmpty && (
+              <Table.Tr>
+                <Table.Td colSpan={4}>
+                  <Text c="gray.5" ta="center" my="lg" w="100%">
+                    No Instructors Found!
+                  </Text>
+                </Table.Td>
+              </Table.Tr>
+            )}
+
+            {!isPending && data?.map(instructor => (
+              <Table.Tr
+                key={instructor.id}
+                onClick={() => handleRowClick(instructor)}
+                style={{ cursor: "pointer" }}
+              >
+                <Table.Td>
+                  <Group gap="sm">
+                    <Avatar src={instructor.base64} alt={instructor.imageName || instructor.id}>
+                      {instructor.fullName.charAt(0)}
+                    </Avatar>
+                    <Text size="sm">{instructor.fullName}</Text>
+                  </Group>
+                </Table.Td>
+                <Table.Td>{instructor.position}</Table.Td>
+                <Table.Td>{instructor.description}</Table.Td>
+                <Table.Td>{instructor.group || "-"}</Table.Td>
+              </Table.Tr>
+            ))}
+          </Table.Tbody>
+        </Table>
+      </Card>
+
+      <InstructorDetailsModal opened={opened} onClose={close} instructor={selectedInstructor} />
+    </Box>
+  );
 }
 
-export default Instructor
+export default Instructors;

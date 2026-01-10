@@ -6,4 +6,5 @@ export type GetAllInstructorsResponse = {
   group: string | null;
   base64: string | null;
   imageName: string | null;
+  groupId: string;
 };

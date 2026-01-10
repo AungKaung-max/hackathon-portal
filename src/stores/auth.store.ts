@@ -10,7 +10,7 @@ export type AuthStore = {
 
 export const useAuthStore = create<AuthStore>()(
   persist(
-    set => ({ 
+    set => ({
       accessToken: null,
       setAccessToken: token => set({ accessToken: token }),
     }),

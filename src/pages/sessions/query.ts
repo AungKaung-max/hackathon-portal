@@ -1,5 +1,7 @@
 import { useMutation, useQuery } from "@tanstack/react-query";
+
 import { createSession, getAllSessions } from "@/services/sessions";
+
 import type { createSessionPayload } from "./schema/create-session.schema";
 
 export function useCreateSessionMutation() {
@@ -12,12 +14,10 @@ export function useCreateSessionMutation() {
   });
 }
 
-
 export function useGetAllSessions() {
   return useQuery({
     queryKey: ["sessions-all"],
     queryFn: () => getAllSessions(),
     retry: 3,
   });
-
 }

@@ -5,8 +5,9 @@ import GroupDetails from "@/pages/groups/group-details";
 import Groups from "@/pages/groups/groups";
 import Home from "@/pages/home/home";
 import Session from "@/pages/sessions/session";
-import Instructor from "./pages/instructors/instructors";
 import Students from "@/pages/students/students";
+
+import Instructor from "./pages/instructors/instructors";
 
 function Router() {
   return (
