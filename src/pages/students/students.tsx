@@ -1,19 +1,25 @@
-import { Avatar, Box, Card, Center, Group, Loader, Table, Text, Title } from "@mantine/core";
+import { Avatar, Box, Button, Card, Center, Group, Loader, Table, Text, Title } from "@mantine/core";
 import { useState } from "react";
 
-import type { Student } from "@/components/student-details-modal";
+import type { GetAllStudentsResponse } from "@/pages/students/schema/get-all-students.schema";
 
 import CsvUploader from "@/components/csv-uploader";
+import { StudentCreateModal } from "@/components/student-create-modal";
 import { StudentDetailsModal } from "@/components/student-details-modal";
 import { useGetAllStudents } from "@/pages/students/query";
 
 function Students() {
   const { data, isPending } = useGetAllStudents();
   const [studentDetailsModalOpen, setStudentDetailsModalOpen] = useState(false);
-  const [studentDetails, setStudentDetails] = useState<Student | null>(null);
+  const [studentDetails, setStudentDetails] = useState<(GetAllStudentsResponse & { groupId: string }) | null>(null);
+  const [createModalOpen, setCreateModalOpen] = useState(false);
 
-  const handleRowClick = (student: Student) => {
-    setStudentDetails(student);
+  const handleRowClick = (student: GetAllStudentsResponse) => {
+    const studentWithGroupId = {
+      ...student,
+      groupId: student.group,
+    };
+    setStudentDetails(studentWithGroupId);
     setStudentDetailsModalOpen(true);
   };
 
@@ -24,13 +30,18 @@ function Students() {
           Students
         </Title>
 
-        <CsvUploader />
+        <Group gap="xs">
+          <Button onClick={() => setCreateModalOpen(true)} variant="light" color="indigo">
+            + Create Student
+          </Button>
+          <CsvUploader type="students" />
+        </Group>
       </Group>
 
+      <StudentCreateModal opened={createModalOpen} onClose={() => setCreateModalOpen(false)} />
       <StudentDetailsModal onClose={() => setStudentDetailsModalOpen(false)} opened={studentDetailsModalOpen} student={studentDetails} />
 
       <Card p="xl" radius="md" withBorder>
-        <Title order={2} mb="lg">Students List</Title>
         <Table highlightOnHover>
           <Table.Thead>
             <Table.Tr>

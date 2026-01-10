@@ -1,11 +1,12 @@
 import { Button, Loader } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
-import { Check, XIcon } from "lucide-react";
 import { useRef } from "react";
 import * as XLSX from "xlsx";
 
+import type { RawInstructor, UploadInstructorsPayload } from "@/pages/instructors/schema/upload-instructors.schema";
 import type { RawStudent, UploadStudentsPayload } from "@/pages/students/schema/upload-students.schema";
 
+import { useUploadInstructorsByBatchMutation } from "@/pages/instructors/query";
 import { useUploadStudentsByBatchMutation } from "@/pages/students/query";
 
 export type RawStudentData = {
@@ -16,33 +17,39 @@ export type RawStudentData = {
   Group: string;
 };
 
-function CsvUploader() {
+export type RawInstructorData = {
+  FullName: string;
+  Position: string;
+  Description: string;
+  Phone: string;
+  Group: string | null;
+};
+
+type UploadType = "students" | "instructors";
+
+type CsvUploaderProps = {
+  type: UploadType;
+};
+
+function CsvUploader({ type }: CsvUploaderProps) {
   const fileInputRef = useRef<HTMLInputElement>(null);
-  const { mutateAsync: uploadStudents, isPending } = useUploadStudentsByBatchMutation();
+  const { mutateAsync: uploadStudents, isPending: isStudentPending } = useUploadStudentsByBatchMutation();
+  const { mutateAsync: uploadInstructors, isPending: isInstructorPending } = useUploadInstructorsByBatchMutation();
 
-  const handleUpload = async (transformedPayload: UploadStudentsPayload[]) => {
+  const isPending = type === "students" ? isStudentPending : isInstructorPending;
+
+  const handleUpload = async (transformedPayload: UploadStudentsPayload[] | UploadInstructorsPayload) => {
     try {
-      // 2. Use .unwrap() to catch errors in the 'catch' block
-      const response = await uploadStudents(transformedPayload);
-
-      // 3. Success Notification
-      notifications.show({
-        title: "Upload Successful",
-        message: response.resMsg || "Students have been imported.",
-        color: "teal",
-        icon: <Check size={18} />,
-        autoClose: 3000,
-      });
+      if (type === "students") {
+        await uploadStudents(transformedPayload as UploadStudentsPayload[]);
+      }
+      else {
+        await uploadInstructors(transformedPayload as UploadInstructorsPayload);
+      }
     }
-    catch (error: any) {
-      // 4. Error Notification (Triggers on 400, 401, 500, etc.)
-      notifications.show({
-        title: "Upload Failed",
-        message: error?.response.data.resMsg?.includes("duplicate") ? "Users already existed. Please check CSV file." : "Something went wrong during upload",
-        color: "red",
-        icon: <XIcon size={18} />,
-        autoClose: 5000,
-      });
+    catch {
+      // Error notifications are handled by the mutation hooks
+      console.error("Upload error occurred");
     }
   };
 
@@ -68,42 +75,70 @@ function CsvUploader() {
       const worksheet = workbook.Sheets[sheetName];
 
       // 3. Convert to JSON
-      const rawData = XLSX.utils.sheet_to_json(worksheet);
+      const rawData = XLSX.utils.sheet_to_json(worksheet, { defval: "" });
+      console.log("Raw Data:", rawData);
 
       if (rawData.length === 0) {
         notifications.show({
           title: "Upload Failed",
           message: "CSV file is empty!",
           color: "red",
-          icon: <XIcon size={18} />,
           autoClose: 5000,
         });
         return;
       }
 
-      // 4. Transform the data (group by Group column)
-      const grouped = (rawData as RawStudentData[]).reduce((acc, row) => {
-        if (!row.Group)
-          return acc;
-        if (!acc[row.Group])
-          acc[row.Group] = [];
-        acc[row.Group].push({
-          fullName: row.FullName?.trim(),
-          email: row.Email,
-          phoneNumber: String(row.Phone).startsWith("0") ? row.Phone : `0${row.Phone}`,
-          status: row.Status,
+      try {
+        if (type === "students") {
+          // 4a. Transform student data (group by Group column)
+          const grouped = (rawData as RawStudentData[]).reduce(
+            (acc, row) => {
+              if (!row.Group)
+                return acc;
+              if (!acc[row.Group])
+                acc[row.Group] = [];
+              acc[row.Group].push({
+                fullName: row.FullName?.trim(),
+                email: row.Email,
+                phoneNumber: String(row.Phone).startsWith("0") ? row.Phone : `0${row.Phone}`,
+                status: row.Status,
+              } as RawStudent);
+              return acc;
+            },
+            {} as Record<string, RawStudent[]>,
+          );
+
+          const transformed: UploadStudentsPayload[] = Object.entries(grouped).map(([groupName, students]) => ({
+            groupName,
+            students,
+          }));
+
+          await handleUpload(transformed);
+        }
+        else {
+          /// 4b. No transformation/grouping for instructors
+          // We map the raw CSV rows directly to the expected RawInstructor format
+          const instructors: RawInstructor[] = (rawData as RawInstructorData[]).map(row => ({
+            fullName: row.FullName?.trim(),
+            position: row.Position,
+            description: row.Description,
+            phoneNumber: String(row.Phone).startsWith("0") ? row.Phone : `0${row.Phone}`,
+            // We keep the group as a simple property if needed, but don't nest the data
+            groupName: row.Group || null,
+          }));
+
+          // Send the flat list directly to your handler
+          await handleUpload(instructors);
+        }
+      }
+      catch {
+        notifications.show({
+          title: "Upload Failed",
+          message: "Error processing CSV file. Please check the format.",
+          color: "red",
+          autoClose: 5000,
         });
-        return acc;
-      }, {} as Record<string, RawStudent[]>);
-
-      console.log("Grouped Data:", grouped);
-
-      const transformed: UploadStudentsPayload[] = Object.entries(grouped).map(([groupName, students]) => ({
-        groupName,
-        students,
-      }));
-
-      await handleUpload(transformed);
+      }
     };
     reader.readAsArrayBuffer(file);
   };
@@ -112,7 +147,7 @@ function CsvUploader() {
     <>
       <input
         type="file"
-        accept=".xlsx"
+        accept=".csv"
         style={{ display: "none" }}
         ref={fileInputRef}
         onChange={handleFileUpload}
@@ -124,9 +159,7 @@ function CsvUploader() {
         variant="filled"
         onClick={handleButtonClick}
       >
-        {isPending
-          ? <Loader color="gray.0" size="sm" />
-          : "+ Upload CSV" }
+        {isPending ? <Loader color="gray.0" size="sm" /> : "+ Upload CSV"}
       </Button>
     </>
   );

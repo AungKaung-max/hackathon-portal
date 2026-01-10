@@ -46,22 +46,22 @@ function Session() {
   const [selectedSessionId, setSelectedSessionId] = useState<string | null>(null);
   let allSessions: any = [];
   if (SessionData) {
-    allSessions = SessionData.flatMap((dayData) =>
-      dayData.sessions.map((session) => ({
+    allSessions = SessionData.flatMap(dayData =>
+      dayData.sessions.map(session => ({
         ...session,
         day: dayData.day,
         date: dayData.date,
         // dayOfWeek: dayData.dayOfWeek,
-      }))
+      })),
     );
   }
 
   const sessionDates = SessionData
-    ? Array.from(new Set(SessionData.map((d) => d.date)))
+    ? Array.from(new Set(SessionData.map(d => d.date)))
     : [];
 
-  const filteredSessions =
-    !selectedDate || selectedDate === "all"
+  const filteredSessions
+    = !selectedDate || selectedDate === "all"
       ? allSessions
       : allSessions.filter((session: any) => session.date === selectedDate);
 
@@ -91,7 +91,7 @@ function Session() {
         </Button>
       </Group>
 
-      {/*filter bar */}
+      {/* filter bar */}
       <Paper p="md" radius="md" withBorder>
         <Group justify="space-between">
           <Group>
@@ -104,14 +104,15 @@ function Session() {
               style={{ width: 200 }}
               data={[
                 { value: "all", label: "All Dates" },
-                ...sessionDates.map((date) => ({ value: date, label: date })),
+                ...sessionDates.map(date => ({ value: date, label: date })),
               ]}
               value={selectedDate}
               onChange={setSelectedDate}
               leftSection={<Calendar size={16} />}
             />
             <Badge color="blue" variant="light">
-              {filteredSessions.length}{" "}
+              {filteredSessions.length}
+              {" "}
               {filteredSessions.length === 1 ? "Session" : "Sessions"}
             </Badge>
           </Group>
@@ -170,11 +171,13 @@ function Session() {
                     size="sm"
                     radius="sm"
                     leftSection={
-                      session.deliveryType === "live" ? (
-                        <PlayCircle size={12} style={{ marginRight: 4 }} />
-                      ) : (
-                        <Video size={12} style={{ marginRight: 4 }} />
-                      )
+                      session.deliveryType === "live"
+                        ? (
+                            <PlayCircle size={12} style={{ marginRight: 4 }} />
+                          )
+                        : (
+                            <Video size={12} style={{ marginRight: 4 }} />
+                          )
                     }
                   >
                     {session.deliveryType}
@@ -290,7 +293,13 @@ function Session() {
                   </Box>
                 </Group>
                 {/* Attendance Section */}
-                <Paper withBorder p="sm" radius="sm" mt="xs" bg="gray.0">
+                <Paper
+                  withBorder
+                  p="sm"
+                  radius="sm"
+                  mt="xs"
+                  bg="gray.0"
+                >
                   <Group justify="space-between">
                     <Group gap="xs">
                       <UserCheck
@@ -312,7 +321,7 @@ function Session() {
                   {/* Student Avatars Preview */}
                   {StudentData && StudentData.length > 0 && (
                     <Group gap="xs" mt="xs">
-                      {StudentData.slice(0, 5).map((student) => (
+                      {StudentData.slice(0, 5).map(student => (
                         <Tooltip
                           key={student.id}
                           label={`${student.fullName} (${student.status})`}
@@ -339,23 +348,26 @@ function Session() {
                           variant="subtle"
                           size="sm"
                           style={{ cursor: "pointer" }}
-                           onClick={attendanceModal.open}
+                          onClick={attendanceModal.open}
                         >
-                          +{StudentData.length - 5} more
+                          +
+                          {StudentData.length - 5}
+                          {" "}
+                          more
                         </Badge>
                       )}
                     </Group>
                   )}
-                
+
                 </Paper>
-                {/* Attendance Section*/}
+                {/* Attendance Section */}
               </Stack>
             </Card>
           ))}
         </SimpleGrid>
       )}
 
-      {/* model over Layout for add session*/}
+      {/* model over Layout for add session */}
 
       <SessionCreateModal opened={openedSession} onClose={sessionModal.close} />
 

@@ -1,5 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+
 import { createSession, getAllSessions, getAttendSession } from "@/services/sessions";
+
 import type { createSessionPayload } from "./schema/create-session.schema";
 
 export function useCreateSessionMutation() {
@@ -13,7 +15,6 @@ export function useCreateSessionMutation() {
     onError: error => console.error("CreateSessionError: ", error),
   });
 }
-
 
 export function useGetAllSessions() {
   return useQuery({

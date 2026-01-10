@@ -5,6 +5,7 @@ import { DatePickerInput, TimePicker } from "@mantine/dates";
 import { useForm } from "@mantine/form";
 import { Users } from "lucide-react";
 
+
 function getDayOfWeek(dateString: string | null) {
   if (!dateString)
     return "";
@@ -127,7 +128,8 @@ function SessionCreateModal({
           key={form.key("name")}
           {...form.getInputProps("name")}
           required
-        ></TextInput>
+        >
+        </TextInput>
 
         <TextInput
           mt="sm"
@@ -136,7 +138,8 @@ function SessionCreateModal({
           key={form.key("category")}
           {...form.getInputProps("category")}
           required
-        ></TextInput>
+        >
+        </TextInput>
 
         <Group grow mt="sm">
           {/* for time and duration */}
@@ -163,7 +166,8 @@ function SessionCreateModal({
             key={form.key("deliveryType")}
             {...form.getInputProps("deliveryType")}
             required
-          ></Select>
+          >
+          </Select>
           <Select
             label="Team"
             placeholder="e.g., iLearning, Mini Apps / HW"
@@ -178,7 +182,8 @@ function SessionCreateModal({
             key={form.key("team")}
             {...form.getInputProps("team")}
             required
-          ></Select>
+          >
+          </Select>
           {/* <TextInput
               label="Team"
               placeholder="e.g., iLearning, Mini Apps / HW"
@@ -195,7 +200,8 @@ function SessionCreateModal({
           key={form.key("moduleLevel")}
           {...form.getInputProps("moduleLevel")}
           required
-        ></Select>
+        >
+        </Select>
 
         <Group justify="flex-end" mt="md">
           <Button type="submit" loading={isPending}>
