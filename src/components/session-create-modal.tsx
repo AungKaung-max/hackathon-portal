@@ -1,10 +1,10 @@
 
-import { getAllSessions } from "@/services/sessions";
+import { useCreateSessionMutation } from "@/pages/sessions/query";
 import { Button, Group, Modal, Select, TextInput } from "@mantine/core";
 import { DatePickerInput, TimePicker } from "@mantine/dates";
 import { useForm } from "@mantine/form";
 import { Users } from "lucide-react";
-import { useCreateSessionMutation } from "@/pages/sessions/query";
+import { useNavigate } from "react-router-dom";
 
 function getDayOfWeek(dateString: string | null) {
   if (!dateString)
@@ -51,6 +51,7 @@ function SessionCreateModal({
   });
 
   const { mutateAsync: createSession, isPending } = useCreateSessionMutation();
+  const navigate = useNavigate();
   const handleClose = () => {
     form.reset();
     onClose();
@@ -87,7 +88,6 @@ function SessionCreateModal({
               ...payload,
             });
             handleClose();
-            await getAllSessions();
           } catch (error) {
             console.error("Error creating session:", error);
           }

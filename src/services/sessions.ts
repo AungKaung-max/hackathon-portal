@@ -9,7 +9,7 @@ export async function createSession(payload: createSessionPayload) {
 }
 
 export async function getAllSessions() {
-    const response = await coreApiClient.get<APIListResponse<ApiResponse>>("/sessions/all");
+    const response = await coreApiClient.get<APIListResponse<ApiResponse>>("/sessions");
     return response.data.result;
 }
 

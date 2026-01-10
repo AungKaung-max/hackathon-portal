@@ -1,5 +1,6 @@
+import AttendanceViewModal from "@/components/attendance-view-modal";
+import SessionCreateModal from "@/components/session-create-modal";
 import {
-  ActionIcon,
   Avatar,
   Badge,
   Box,
@@ -9,36 +10,30 @@ import {
   Flex,
   Group,
   Loader,
-  Menu,
   Paper,
   Select,
   SimpleGrid,
   Stack,
   Text,
   Title,
-  Tooltip,
+  Tooltip
 } from "@mantine/core";
 import { useDisclosure } from "@mantine/hooks";
 import {
   BookOpen,
   Calendar,
   Clock,
-  Edit,
   Filter,
-  MoreVertical,
   PlayCircle,
   Plus,
   Tag,
-  Trash2,
   UserCheck,
   Users,
-  Video,
+  Video
 } from "lucide-react";
-import { useAttendSession, useGetAllSessions } from "./query";
 import { useState } from "react";
-import AttendanceViewModal from "@/components/attendance-view-modal";
-import SessionCreateModal from "@/components/session-create-modal";
 import { useGetAllStudents } from "../students/query";
+import { useGetAllSessions } from "./query";
 
 function Session() {
   const [openedSession, sessionModal] = useDisclosure(false);
@@ -69,6 +64,10 @@ function Session() {
     !selectedDate || selectedDate === "all"
       ? allSessions
       : allSessions.filter((session: any) => session.date === selectedDate);
+
+  const totalSessionsCount = SessionData ? SessionData.reduce((total, day) => total + day.sessions.length, 0) : 0;
+
+  
 
   return (
     <Stack gap="xl">
@@ -156,7 +155,7 @@ function Session() {
                       style={{ color: "var(--mantine-color-gray-6)" }}
                     />
                     <Text size="sm" c="dimmed">
-                      {session.date} • {session.dayOfWeek}
+                      {session.date} 
                     </Text>
                   </Group>
                 </Stack>
@@ -180,7 +179,7 @@ function Session() {
                     {session.deliveryType}
                   </Badge>
 
-                  <Menu shadow="md" width={150}>
+                  {/* <Menu shadow="md" width={150}>
                     <Menu.Target>
                       <ActionIcon variant="subtle" color="gray" size="sm">
                         <MoreVertical size={16} />
@@ -202,7 +201,7 @@ function Session() {
                         Delete
                       </Menu.Item>
                     </Menu.Dropdown>
-                  </Menu>
+                  </Menu> */}
                 </Flex>
               </Flex>
 
@@ -302,12 +301,10 @@ function Session() {
                       </Text>
                     </Group>
                     <Group gap="xs">
-                      <Badge size="xs" color="green" variant="light">
-                        12 Present
+                      <Badge size="xs" variant="light">
+                        {totalSessionsCount} Total
                       </Badge>
-                      <Badge size="xs" color="red" variant="light">
-                        3 Absent
-                      </Badge>
+                     
                     </Group>
                   </Group>
 
@@ -322,9 +319,9 @@ function Session() {
                           <Avatar
                             size="sm"
                             radius="xl"
-                            color="green"
+                            color="blue"
+                            variant="light"
                             style={{
-                              border: "2px solid var(--mantine-color-green-6)",
                               cursor: "pointer",
                             }}
                             onClick={() => {
@@ -365,6 +362,7 @@ function Session() {
         opened={openedAttendance}
         onClose={attendanceModal.close}
         sessionId={selectedSessionId}
+
       />
     </Stack>
   );

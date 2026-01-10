@@ -15,6 +15,7 @@ declare global {
   export type APIMessageResponse = APIBaseResponse & {
     result: {
       message: string;
+      loginSuccess: boolean;
     };
   };
 }

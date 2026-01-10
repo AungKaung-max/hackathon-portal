@@ -10,6 +10,8 @@ import {
   UnstyledButton,
   useMantineTheme,
   Loader,
+  Avatar,
+  Center,
 } from "@mantine/core";
 import { Notifications } from "@mantine/notifications";
 import {
@@ -39,18 +41,18 @@ export function Layout() {
 
   const handleLogout = () => {
     setLogoutLoading(true);
-    
+
     // Simulate API call or async operation
     setTimeout(() => {
-      localStorage.removeItem("auth");
+      localStorage.removeItem("login");
       setLogoutLoading(false);
       navigate("/login");
     }, 1500); // 1.5 second delay to show loading
   };
 
   const links = data.map((item) => {
-    const isActive
-      = item.link === "/"
+    const isActive =
+      item.link === "/"
         ? location.pathname === "/"
         : location.pathname.startsWith(item.link);
 
@@ -128,13 +130,13 @@ export function Layout() {
             <Group gap="md">
               <Box style={{ textAlign: "right" }}>
                 <Text size="sm" fw={600}>
-                  Dr. Harrison
+                  Admin
                 </Text>
                 <Text size="xs" c="dimmed">
                   Administrator
                 </Text>
               </Box>
-              
+
               {/* Avatar Menu */}
               <Menu width={200} shadow="md">
                 <Menu.Target>
@@ -164,15 +166,9 @@ export function Layout() {
                         <Loader size="sm" color="blue" />
                       </Box>
                     ) : (
-                      <img 
-                        src="https://picsum.photos/seed/admin/40/40" 
-                        alt="Avatar" 
-                        style={{ 
-                          width: "100%", 
-                          height: "100%",
-                          objectFit: "cover"
-                        }} 
-                      />
+                      <Center>
+                        <Avatar>A</Avatar>
+                      </Center>
                     )}
                   </Box>
                 </Menu.Target>
@@ -191,7 +187,11 @@ export function Layout() {
                   >
                     <span>Logout</span>
                     {logoutLoading && (
-                      <Loader size="xs" color="red" style={{ marginLeft: "8px" }} />
+                      <Loader
+                        size="xs"
+                        color="red"
+                        style={{ marginLeft: "8px" }}
+                      />
                     )}
                   </Menu.Item>
                 </Menu.Dropdown>

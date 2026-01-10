@@ -7,11 +7,10 @@ import Home from "@/pages/home/home";
 import Session from "@/pages/sessions/session";
 import Instructor from "./pages/instructors/instructors";
 import Students from "@/pages/students/students";
-import Login from "@/components/login";
-import { useEffect } from "react";
+import Login from "@/pages/login/login";
 
 function ProtectedRoute({ children }: { children: React.ReactNode }) {
-  const isAuthenticated = localStorage.getItem("auth") === "true";
+  const isAuthenticated = localStorage.getItem("login") === "true";
 
   if (!isAuthenticated) {
     return <Navigate to="/login" replace />;

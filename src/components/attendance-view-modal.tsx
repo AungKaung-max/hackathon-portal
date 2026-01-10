@@ -13,8 +13,9 @@ import {
   Skeleton,
 } from "@mantine/core";
 import { CheckCircle, Download, UserCheck, XCircle } from "lucide-react";
+import { exportAttendanceToExcel } from "@/utils/excelExport";
 
-type StudentAttendance = {
+export type StudentAttendance = {
   attendanceStatus: string;
   email: string;
   fullName: string;
@@ -25,7 +26,7 @@ type StudentAttendance = {
   status: string;
 };
 
-type AttendanceData = {
+export type AttendanceData = {
   category: string;
   date: string;
   deliveryType: string;
@@ -43,10 +44,12 @@ function AttendanceViewModal({
   opened,
   onClose,
   sessionId,
+
 }: {
   opened: boolean;
   onClose: () => void;
   sessionId: string | null;
+
 }) {
   const [attendanceData, setAttendanceData] = useState<AttendanceData | null>(null);
   const { mutateAsync: attend, isPending } = useAttendSession();
@@ -63,6 +66,13 @@ function AttendanceViewModal({
   const students = data?.students || [];
   const presentCount = students.filter(s => s.attendanceStatus === 'present').length;
   const absentCount = students.filter(s => s.attendanceStatus === 'absent').length;
+
+
+    const handleExportExcel = () => {
+    if (data) {
+      exportAttendanceToExcel(data);
+    }
+  };
 
   return (
     <Modal
@@ -108,6 +118,7 @@ function AttendanceViewModal({
             leftSection={<Download size={16} />}
             variant="outline"
             size="sm"
+            onClick={handleExportExcel}
           >
             Export
           </Button>
