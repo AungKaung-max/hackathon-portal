@@ -16,6 +16,7 @@ import {
   Stack,
   Text,
   Title,
+  Tooltip,
 } from "@mantine/core";
 import { useDisclosure } from "@mantine/hooks";
 import {
@@ -38,16 +39,21 @@ import { useState } from "react";
 import AttendanceViewModal from "@/components/attendance-view-modal";
 import SessionCreateModal from "@/components/session-create-modal";
 
+import { useGetAllStudents } from "../students/query";
 import { useGetAllSessions } from "./query";
 
 function Session() {
   const [openedSession, sessionModal] = useDisclosure(false);
   const [openedAttendance, attendanceModal] = useDisclosure(false);
-  const { data, isPending } = useGetAllSessions();
+  const { data: SessionData, isPending: SessionIsPending }
+    = useGetAllSessions();
+  const { data: StudentData, isPending: StudentIsPending }
+    = useGetAllStudents();
   const [selectedDate, setSelectedDate] = useState<string | null>(null);
+  const [selectedSessionId, setSelectedSessionId] = useState<string | null>(null);
   let allSessions: any = [];
-  if (data) {
-    allSessions = data.flatMap(dayData =>
+  if (SessionData) {
+    allSessions = SessionData.flatMap(dayData =>
       dayData.sessions.map(session => ({
         ...session,
         day: dayData.day,
@@ -57,7 +63,9 @@ function Session() {
     );
   }
 
-  const sessionDates = data ? Array.from(new Set(data.map(d => d.date))) : [];
+  const sessionDates = SessionData
+    ? Array.from(new Set(SessionData.map(d => d.date)))
+    : [];
 
   const filteredSessions
     = !selectedDate || selectedDate === "all"
@@ -114,7 +122,7 @@ function Session() {
       </Paper>
 
       {/* loading */}
-      {isPending && (
+      {SessionIsPending && (
         <Center style={{ flex: 1, minHeight: "60vh" }}>
           <Stack align="center" gap="sm">
             <Loader color="indigo" size="md" />
@@ -124,7 +132,7 @@ function Session() {
 
       {/* Sessions Grid */}
 
-      {!isPending && data && (
+      {!SessionIsPending && SessionData && (
         <SimpleGrid cols={{ base: 1, sm: 2, lg: 3 }} spacing="lg">
           {filteredSessions.map((session: any) => (
             <Card
@@ -318,61 +326,46 @@ function Session() {
                   </Group>
 
                   {/* Student Avatars Preview */}
-                  <Group gap="xs" mt="xs">
-                    <Avatar
-                      size="sm"
-                      radius="xl"
-                      color="green"
-                      style={{
-                        border: "2px solid var(--mantine-color-green-6)",
-                        cursor: "pointer",
-                      }}
-                      onClick={attendanceModal.open}
-                    >
-                      JS
-                    </Avatar>
-                    <Avatar
-                      size="sm"
-                      radius="xl"
-                      color="green"
-                      style={{
-                        border: "2px solid var(--mantine-color-green-6)",
-                        cursor: "pointer",
-                      }}
-                    >
-                      MJ
-                    </Avatar>
-                    <Avatar
-                      size="sm"
-                      radius="xl"
-                      color="red"
-                      style={{
-                        border: "2px solid var(--mantine-color-red-6)",
-                        cursor: "pointer",
-                      }}
-                    >
-                      AL
-                    </Avatar>
-                    <Avatar
-                      size="sm"
-                      radius="xl"
-                      color="green"
-                      style={{
-                        border: "2px solid var(--mantine-color-green-6)",
-                        cursor: "pointer",
-                      }}
-                    >
-                      TW
-                    </Avatar>
+                  {StudentData && StudentData.length > 0 && (
+                    <Group gap="xs" mt="xs">
+                      {StudentData.slice(0, 5).map(student => (
+                        <Tooltip
+                          key={student.id}
+                          label={`${student.fullName} (${student.status})`}
+                        >
+                          <Avatar
+                            size="sm"
+                            radius="xl"
+                            color="green"
+                            style={{
+                              border: "2px solid var(--mantine-color-green-6)",
+                              cursor: "pointer",
+                            }}
+                            onClick={() => {
+                              setSelectedSessionId(session.id);
+                              attendanceModal.open();
+                            }}
+                          >
+                            {student.fullName.charAt(0).toUpperCase()}
+                          </Avatar>
+                        </Tooltip>
+                      ))}
+                      {StudentData.length > 5 && (
+                        <Badge
+                          variant="subtle"
+                          size="sm"
+                          style={{ cursor: "pointer" }}
+                          onClick={attendanceModal.open}
+                        >
+                          +
+                          {StudentData.length - 5}
+                          {" "}
+                          more
+                        </Badge>
+                      )}
+                    </Group>
+                  )}
 
-                    <Badge
-                      variant="subtle"
-                      size="sm"
-                      style={{ cursor: "pointer" }}
-                    >
-                      +2 more
-                    </Badge>
-                  </Group>
                 </Paper>
                 {/* Attendance Section */}
               </Stack>
@@ -385,7 +378,11 @@ function Session() {
 
       <SessionCreateModal opened={openedSession} onClose={sessionModal.close} />
 
-      <AttendanceViewModal opened={openedAttendance} onClose={attendanceModal.close} />
+      <AttendanceViewModal
+        opened={openedAttendance}
+        onClose={attendanceModal.close}
+        sessionId={selectedSessionId}
+      />
     </Stack>
   );
 }

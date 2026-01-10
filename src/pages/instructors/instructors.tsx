@@ -53,7 +53,12 @@ function Instructors() {
             {isEmpty && (
               <Table.Tr>
                 <Table.Td colSpan={4}>
-                  <Text c="gray.5" ta="center" my="lg" w="100%">
+                  <Text
+                    c="gray.5"
+                    ta="center"
+                    my="lg"
+                    w="100%"
+                  >
                     No Instructors Found!
                   </Text>
                 </Table.Td>
