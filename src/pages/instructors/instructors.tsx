@@ -1,15 +1,10 @@
-<<<<<<< HEAD
 import CsvUploader from '@/components/csv-uploader';
-import { Group, Stack, Text, Title } from '@mantine/core';
-=======
-import { Avatar, Box, Button, Card, Center, Group, Loader, Table, Text, Title } from "@mantine/core";
+import { Avatar, Box, Button, Card, Center, Group, Loader, Table, Text, Title } from '@mantine/core';
 import { useDisclosure } from "@mantine/hooks";
 import { useState } from "react";
->>>>>>> c7cb90e2db52fa208d76fe4c997ab10f7ab3db16
 
 import type { GetAllInstructorsResponse } from "@/pages/instructors/schema/get-all-instructors.schema";
 
-import CsvUploader from "@/components/csv-uploader";
 import { InstructorCreateModal } from "@/components/instructor-create-modal";
 import InstructorDetailsModal from "@/components/instructor-details-modal";
 import { useGetAllInstructors } from "@/pages/instructors/query";

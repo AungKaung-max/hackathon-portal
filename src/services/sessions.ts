@@ -9,13 +9,8 @@ export async function createSession(payload: createSessionPayload) {
 }
 
 export async function getAllSessions() {
-<<<<<<< HEAD
     const response = await coreApiClient.get<APIListResponse<ApiResponse>>("/sessions");
     return response.data.result;
-=======
-  const response = await coreApiClient.get<APIListResponse<ApiResponse>>("/sessions");
-  return response.data.result;
->>>>>>> c7cb90e2db52fa208d76fe4c997ab10f7ab3db16
 }
 
 export async function getAttendSession({ sessionId }: { sessionId: string }) {
