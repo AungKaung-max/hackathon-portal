@@ -32,7 +32,7 @@ function Instructors() {
           <Button onClick={openCreateModal} variant="light" color="indigo">
             + Create Instructor
           </Button>
-          <CsvUploader />
+          <CsvUploader type="instructors" />
         </Group>
       </Group>
 

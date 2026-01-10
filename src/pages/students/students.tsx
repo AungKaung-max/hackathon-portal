@@ -34,7 +34,7 @@ function Students() {
           <Button onClick={() => setCreateModalOpen(true)} variant="light" color="indigo">
             + Create Student
           </Button>
-          <CsvUploader />
+          <CsvUploader type="students" />
         </Group>
       </Group>
 

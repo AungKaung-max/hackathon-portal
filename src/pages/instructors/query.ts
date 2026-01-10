@@ -1,7 +1,9 @@
 import { notifications } from "@mantine/notifications";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
-import { createInstructor, deleteInstructor, getAllInstructors, updateInstructor } from "@/services/instructors";
+import type { RawInstructor } from "@/pages/instructors/schema/upload-instructors.schema";
+
+import { createInstructor, deleteInstructor, getAllInstructors, updateInstructor, uploadInstructorsByBatch } from "@/services/instructors";
 
 export function useGetAllInstructors() {
   return useQuery({
@@ -82,6 +84,32 @@ export function useDeleteInstructorMutation() {
       notifications.show({
         title: "Delete Failed",
         message: error?.response?.data?.resMsg || "Something went wrong during deletion",
+        color: "red",
+        autoClose: 5000,
+      });
+    },
+  });
+}
+
+export function useUploadInstructorsByBatchMutation() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (payload: Array<RawInstructor>) =>
+      uploadInstructorsByBatch(payload),
+    onSuccess: (response) => {
+      queryClient.invalidateQueries({ queryKey: ["instructors-all"] });
+      notifications.show({
+        title: "Upload Successful",
+        message: response.resMsg || "Instructors have been uploaded successfully.",
+        color: "teal",
+        autoClose: 3000,
+      });
+    },
+    onError: (error: any) => {
+      notifications.show({
+        title: "Upload Failed",
+        message: error?.response?.data?.resMsg || "Something went wrong during upload",
         color: "red",
         autoClose: 5000,
       });

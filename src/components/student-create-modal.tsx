@@ -100,10 +100,20 @@ export function StudentCreateModal({ opened, onClose }: StudentCreateModalProps)
           />
 
           <Group justify="flex-end" mt="xl">
-            <Button variant="subtle" color="gray" onClick={handleClose} disabled={isPending}>
+            <Button
+              variant="subtle"
+              color="gray"
+              onClick={handleClose}
+              disabled={isPending}
+            >
               Cancel
             </Button>
-            <Button style={{ width: "130px" }} type="submit" color="indigo" disabled={isPending}>
+            <Button
+              style={{ width: "130px" }}
+              type="submit"
+              color="indigo"
+              disabled={isPending}
+            >
               {isPending
                 ? <Loader size="sm" color="gray.0" />
                 : "Create Student"}
