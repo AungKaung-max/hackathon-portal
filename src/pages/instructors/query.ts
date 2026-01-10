@@ -43,7 +43,7 @@ export function useCreateInstructorMutation() {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: (payload: { fullName: string; position: string; description: string; phoneNumber: string; groupId: string }) =>
+    mutationFn: (payload: { fullName: string; position: string; description: string; phoneNumber: string; groupId: string, email: string }) =>
       createInstructor(payload),
     onSuccess: (response) => {
       queryClient.invalidateQueries({ queryKey: ["instructors-all"] });

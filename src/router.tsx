@@ -1,6 +1,6 @@
 import { Navigate, Route, Routes } from "react-router-dom";
 
-import Login from "@/components/login";
+
 import { Layout } from "@/layouts/layout";
 import GroupDetails from "@/pages/groups/group-details";
 import Groups from "@/pages/groups/groups";
@@ -10,6 +10,7 @@ import Students from "@/pages/students/students";
 
 
 import Instructor from "./pages/instructors/instructors";
+import Login from "./pages/login/login";
 
 function ProtectedRoute({ children }: { children: React.ReactNode }) {
   const isAuthenticated = localStorage.getItem("login") === "true";

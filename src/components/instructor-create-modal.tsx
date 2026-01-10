@@ -20,6 +20,7 @@ export function InstructorCreateModal({ opened, onClose }: InstructorCreateModal
       description: "",
       phoneNumber: "",
       groupId: "",
+      email:""
     },
     validate: {
       fullName: value => (value.length < 2 ? "Name is too short" : null),
@@ -27,6 +28,7 @@ export function InstructorCreateModal({ opened, onClose }: InstructorCreateModal
       description: value => (value.length < 1 ? "Description is required" : null),
       phoneNumber: value => (value.length < 1 ? "Phone number is required" : null),
       groupId: value => (value.length < 1 ? "Group is required" : null),
+      email: value => (value.length < 1 ? "Email is required" : null),
     },
   });
 
@@ -43,6 +45,7 @@ export function InstructorCreateModal({ opened, onClose }: InstructorCreateModal
         description: values.description,
         phoneNumber: values.phoneNumber,
         groupId: values.groupId,
+        email: values.email
       },
       {
         onSuccess: () => {
@@ -86,11 +89,20 @@ export function InstructorCreateModal({ opened, onClose }: InstructorCreateModal
             {...form.getInputProps("description")}
           />
 
+          
+
           <TextInput
             label="Phone Number"
             placeholder="e.g. +1234567890"
             {...form.getInputProps("phoneNumber")}
           />
+
+          <TextInput
+            label="Email"
+            placeholder="email.com"
+            {...form.getInputProps("email")}
+          />
+
 
           <Select
             label="Assign Group"
