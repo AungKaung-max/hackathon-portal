@@ -3,7 +3,7 @@ import { notifications } from "@mantine/notifications";
 import { useRef } from "react";
 import * as XLSX from "xlsx";
 
-import type { RawInstructor, UploadInstructorsPayload } from "@/pages/instructors/schema/upload-instructors.schema";
+import type { UploadInstructorsPayload } from "@/pages/instructors/schema/upload-instructors.schema";
 import type { RawStudent, UploadStudentsPayload } from "@/pages/students/schema/upload-students.schema";
 
 import { useUploadInstructorsByBatchMutation } from "@/pages/instructors/query";
@@ -118,7 +118,7 @@ function CsvUploader({ type }: CsvUploaderProps) {
         else {
           /// 4b. No transformation/grouping for instructors
           // We map the raw CSV rows directly to the expected RawInstructor format
-          const instructors: RawInstructor[] = (rawData as RawInstructorData[]).map(row => ({
+          const instructors: any = (rawData as RawInstructorData[]).map(row => ({
             fullName: row.FullName?.trim(),
             position: row.Position,
             description: row.Description,

@@ -65,7 +65,6 @@ function Session() {
       ? allSessions
       : allSessions.filter((session: any) => session.date === selectedDate);
 
-  const totalSessionsCount = SessionData ? SessionData.reduce((total, day) => total + day.sessions.length, 0) : 0;
   const studentCount = StudentData ? StudentData.length : 0;
 
   
