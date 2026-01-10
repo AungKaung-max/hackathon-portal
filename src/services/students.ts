@@ -29,3 +29,21 @@ export async function updateStudent(studentId: string, payload: Partial<{
   });
   return response.data;
 }
+
+export async function createStudent(payload: {
+  fullName: string;
+  email: string;
+  phoneNumber: string;
+  status: string;
+  groupId: string;
+}) {
+  const response = await coreApiClient.post<APIMessageResponse>("/students/create", payload);
+  return response.data;
+}
+
+export async function deleteStudent(studentId: string) {
+  const response = await coreApiClient.post<APIMessageResponse>(`/students/delete`, {
+    studentId,
+  });
+  return response.data;
+}

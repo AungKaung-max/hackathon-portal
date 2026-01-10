@@ -12,11 +12,30 @@ export async function updateInstructor(instructorId: string, payload: Partial<{
   fullName: string;
   position: string;
   description: string;
+  phoneNumber: string;
   groupId: string;
 }>) {
   const response = await coreApiClient.post<APIMessageResponse>("/teachers/update", {
     teacherId: instructorId,
     payload,
+  });
+  return response.data;
+}
+
+export async function createInstructor(payload: {
+  fullName: string;
+  position: string;
+  description: string;
+  phoneNumber: string;
+  groupId: string;
+}) {
+  const response = await coreApiClient.post<APIMessageResponse>("/teachers/create", payload);
+  return response.data;
+}
+
+export async function deleteInstructor(instructorId: string) {
+  const response = await coreApiClient.post<APIMessageResponse>(`/teachers/delete`, {
+    teacherId: instructorId,
   });
   return response.data;
 }

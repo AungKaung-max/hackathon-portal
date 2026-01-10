@@ -13,8 +13,10 @@ import {
 } from "@mantine/core";
 import { useEffect, useRef, useState } from "react";
 
+import type { GetAllStudentsResponse } from "@/pages/students/schema/get-all-students.schema";
+
 import { useGetAllGroups } from "@/pages/groups/query";
-import { useUpdateStudentMutation } from "@/pages/students/query";
+import { useDeleteStudentMutation, useUpdateStudentMutation } from "@/pages/students/query";
 
 // Image resizing utility
 async function resizeImage(file: File): Promise<string> {
@@ -48,18 +50,8 @@ async function resizeImage(file: File): Promise<string> {
   });
 }
 
-export type Student = {
-  id: string;
-  fullName: string;
-  base64: string | null;
-  email: string;
-  phoneNumber: string;
-  status: string;
-  imageName: string | null;
-  group: string;
+export type Student = GetAllStudentsResponse & {
   groupId: string;
-  attendancePercentage: number;
-  attendedSessions?: Array<string>;
 };
 
 type StudentDetailsProps = {
@@ -74,6 +66,7 @@ export function StudentDetailsModal({ student, opened, onClose }: StudentDetails
   const [displayStudent, setDisplayStudent] = useState<Student | null>(student);
   const { data: groups = [] } = useGetAllGroups();
   const { mutate: updateStudent, isPending: isUpdating } = useUpdateStudentMutation();
+  const { mutate: deleteStudent, isPending: isDeleting } = useDeleteStudentMutation();
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   // Sync display student with prop changes
@@ -395,6 +388,22 @@ export function StudentDetailsModal({ student, opened, onClose }: StudentDetails
                 </Paper>
 
                 <Group justify="flex-end" mt="md">
+                  <Button
+                    onClick={() => {
+                      if (!displayStudent)
+                        return;
+                      deleteStudent(displayStudent.id, {
+                        onSuccess: () => {
+                          onClose();
+                        },
+                      });
+                    }}
+                    variant="light"
+                    color="red"
+                    disabled={isDeleting}
+                  >
+                    {isDeleting ? <Loader size="sm" /> : "Delete"}
+                  </Button>
                   <Button onClick={handleEdit} variant="light">
                     Edit Details
                   </Button>

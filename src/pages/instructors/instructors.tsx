@@ -1,16 +1,18 @@
-import { Avatar, Box, Card, Center, Group, Loader, Table, Text, Title } from "@mantine/core";
+import { Avatar, Box, Button, Card, Center, Group, Loader, Table, Text, Title } from "@mantine/core";
 import { useDisclosure } from "@mantine/hooks";
 import { useState } from "react";
 
 import type { GetAllInstructorsResponse } from "@/pages/instructors/schema/get-all-instructors.schema";
 
 import CsvUploader from "@/components/csv-uploader";
+import { InstructorCreateModal } from "@/components/instructor-create-modal";
 import InstructorDetailsModal from "@/components/instructor-details-modal";
 import { useGetAllInstructors } from "@/pages/instructors/query";
 
 function Instructors() {
   const { data, isPending } = useGetAllInstructors();
   const [opened, { open, close }] = useDisclosure(false);
+  const [createModalOpen, { open: openCreateModal, close: closeCreateModal }] = useDisclosure(false);
   const [selectedInstructor, setSelectedInstructor] = useState<GetAllInstructorsResponse | null>(null);
 
   const handleRowClick = (instructor: GetAllInstructorsResponse) => {
@@ -26,8 +28,15 @@ function Instructors() {
         <Title order={2} fw={700} c="slate.9">
           Instructors
         </Title>
-        <CsvUploader />
+        <Group gap="xs">
+          <Button onClick={openCreateModal} variant="light" color="indigo">
+            + Create Instructor
+          </Button>
+          <CsvUploader />
+        </Group>
       </Group>
+
+      <InstructorCreateModal opened={createModalOpen} onClose={closeCreateModal} />
 
       <Card p="xl" radius="md" withBorder>
         <Table>

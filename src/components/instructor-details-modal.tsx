@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import type { GetAllInstructorsResponse } from "@/pages/instructors/schema/get-all-instructors.schema";
 
 import { useGetAllGroups } from "@/pages/groups/query";
-import { useUpdateInstructorMutation } from "@/pages/instructors/query";
+import { useDeleteInstructorMutation, useUpdateInstructorMutation } from "@/pages/instructors/query";
 
 // Image resizing utility
 async function resizeImage(file: File): Promise<string> {
@@ -84,6 +84,7 @@ function InstructorDetailsModal({ opened, onClose, instructor }: InstructorDetai
   const [displayInstructor, setDisplayInstructor] = useState<GetAllInstructorsResponse | null>(instructor);
   const { data: groups = [] } = useGetAllGroups();
   const { mutate: updateInstructor, isPending: isUpdating } = useUpdateInstructorMutation();
+  const { mutate: deleteInstructor, isPending: isDeleting } = useDeleteInstructorMutation();
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   // Sync display instructor with prop changes
@@ -128,6 +129,7 @@ function InstructorDetailsModal({ opened, onClose, instructor }: InstructorDetai
       fullName: displayInstructor.fullName,
       position: displayInstructor.position,
       description: displayInstructor.description,
+      phoneNumber: displayInstructor.phoneNumber,
       group: displayInstructor.group,
       groupId,
     });
@@ -148,6 +150,9 @@ function InstructorDetailsModal({ opened, onClose, instructor }: InstructorDetai
     }
     if (editData.description && editData.description !== displayInstructor.description) {
       changed.description = editData.description;
+    }
+    if (editData.phoneNumber && editData.phoneNumber !== displayInstructor.phoneNumber) {
+      changed.phoneNumber = editData.phoneNumber;
     }
     if (editData.groupId && editData.groupId !== displayInstructor.group) {
       changed.groupId = editData.groupId;
@@ -187,6 +192,7 @@ function InstructorDetailsModal({ opened, onClose, instructor }: InstructorDetai
             fullName: changedFields.fullName ?? displayInstructor.fullName,
             position: changedFields.position ?? displayInstructor.position,
             description: changedFields.description ?? displayInstructor.description,
+            phoneNumber: changedFields.phoneNumber ?? displayInstructor.phoneNumber,
             group: selectedGroup?.name ?? displayInstructor.group,
             base64: changedFields.base64 ?? displayInstructor.base64,
           };
@@ -267,6 +273,12 @@ function InstructorDetailsModal({ opened, onClose, instructor }: InstructorDetai
                     onChange={e => setEditData({ ...editData, description: e.currentTarget.value })}
                   />
 
+                  <TextInput
+                    label="Phone Number"
+                    value={editData?.phoneNumber || ""}
+                    onChange={e => setEditData({ ...editData, phoneNumber: e.currentTarget.value })}
+                  />
+
                   <Select
                     label="Assign Group"
                     placeholder="Select a group"
@@ -320,6 +332,7 @@ function InstructorDetailsModal({ opened, onClose, instructor }: InstructorDetai
                       color="indigo"
                     />
                     <FieldDisplay label="Description" value={displayInstructor.description} />
+                    <FieldDisplay label="Phone Number" value={displayInstructor.phoneNumber} />
                     <FieldDisplay
                       label="Group"
                       value={displayInstructor.group || "Not Assigned"}
@@ -328,6 +341,22 @@ function InstructorDetailsModal({ opened, onClose, instructor }: InstructorDetai
                 </Paper>
 
                 <Group justify="flex-end" mt="md">
+                  <Button
+                    onClick={() => {
+                      if (!displayInstructor)
+                        return;
+                      deleteInstructor(displayInstructor.id, {
+                        onSuccess: () => {
+                          onClose();
+                        },
+                      });
+                    }}
+                    variant="light"
+                    color="red"
+                    disabled={isDeleting}
+                  >
+                    {isDeleting ? <Loader size="sm" /> : "Delete"}
+                  </Button>
                   <Button onClick={handleEdit} variant="light">
                     Edit Details
                   </Button>
