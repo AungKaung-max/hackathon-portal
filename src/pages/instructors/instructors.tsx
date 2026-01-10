@@ -1,14 +1,12 @@
-import CsvUploader from '@/components/csv-uploader';
-import { Group, Stack, Title, Text, Card, Table } from '@mantine/core'
+import { Group, Stack, Text, Title } from "@mantine/core";
 
-
-
+import CsvUploader from "@/components/csv-uploader";
 
 function Instructor() {
   // const [opened, { open, close }] = useDisclosure(false);
   return (
     <Stack gap="xl">
-       {/* Header */}
+      {/* Header */}
       <Group justify="space-between" align="flex-start">
         <div>
           <Title order={2} fw={700} c="slate.9">
@@ -18,12 +16,12 @@ function Instructor() {
             Manage teaching staff and instructor information
           </Text>
         </div>
-  
+
         <CsvUploader />
       </Group>
 
     </Stack>
-  )
+  );
 }
 
-export default Instructor
+export default Instructor;

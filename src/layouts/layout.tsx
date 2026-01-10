@@ -1,27 +1,26 @@
 import {
   AppShell,
   Box,
-  Button,
   Group,
+  Loader,
   Menu,
   rem,
   Stack,
   Text,
   UnstyledButton,
   useMantineTheme,
-  Loader,
 } from "@mantine/core";
 import { Notifications } from "@mantine/notifications";
 import {
   CalendarClock,
   GraduationCap,
   LayoutDashboard,
+  LogOut,
   UserCog,
   Users,
-  LogOut,
 } from "lucide-react";
-import { Link, Outlet, useLocation, useNavigate } from "react-router-dom";
 import { useState } from "react";
+import { Link, Outlet, useLocation, useNavigate } from "react-router-dom";
 
 const data = [
   { link: "/", label: "Dashboard", icon: LayoutDashboard },
@@ -39,7 +38,7 @@ export function Layout() {
 
   const handleLogout = () => {
     setLogoutLoading(true);
-    
+
     // Simulate API call or async operation
     setTimeout(() => {
       localStorage.removeItem("auth");
@@ -134,7 +133,7 @@ export function Layout() {
                   Administrator
                 </Text>
               </Box>
-              
+
               {/* Avatar Menu */}
               <Menu width={200} shadow="md">
                 <Menu.Target>
@@ -150,30 +149,32 @@ export function Layout() {
                       position: "relative",
                     }}
                   >
-                    {logoutLoading ? (
-                      <Box
-                        style={{
-                          display: "flex",
-                          alignItems: "center",
-                          justifyContent: "center",
-                          height: "100%",
-                          width: "100%",
-                          background: theme.colors.gray[0],
-                        }}
-                      >
-                        <Loader size="sm" color="blue" />
-                      </Box>
-                    ) : (
-                      <img 
-                        src="https://picsum.photos/seed/admin/40/40" 
-                        alt="Avatar" 
-                        style={{ 
-                          width: "100%", 
-                          height: "100%",
-                          objectFit: "cover"
-                        }} 
-                      />
-                    )}
+                    {logoutLoading
+                      ? (
+                          <Box
+                            style={{
+                              display: "flex",
+                              alignItems: "center",
+                              justifyContent: "center",
+                              height: "100%",
+                              width: "100%",
+                              background: theme.colors.gray[0],
+                            }}
+                          >
+                            <Loader size="sm" color="blue" />
+                          </Box>
+                        )
+                      : (
+                          <img
+                            src="https://picsum.photos/seed/admin/40/40"
+                            alt="Avatar"
+                            style={{
+                              width: "100%",
+                              height: "100%",
+                              objectFit: "cover",
+                            }}
+                          />
+                        )}
                   </Box>
                 </Menu.Target>
 
