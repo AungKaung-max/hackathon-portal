@@ -7,5 +7,4 @@ export const Envs = {
   VITE_CLIENT_ID: import.meta.env.VITE_CLIENT_ID,
   VITE_CLIENT_SECRET: import.meta.env.VITE_CLIENT_SECRET,
   VITE_ENCRYPT_KEY: import.meta.env.VITE_ENCRYPT_KEY,
-  VITE_PROXY_TARGET: import.meta.env.VITE_PROXY_TARGET || "https://wap.kbzpay.com",
 };

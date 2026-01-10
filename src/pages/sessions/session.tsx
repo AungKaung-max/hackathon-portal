@@ -40,7 +40,7 @@ function Session() {
   const [openedAttendance, attendanceModal] = useDisclosure(false);
   const { data: SessionData, isPending: SessionIsPending } =
     useGetAllSessions();
-  const { data: StudentData, isPending: StudentIsPending } =
+  const { data: StudentData, } =
     useGetAllStudents();
   const [selectedDate, setSelectedDate] = useState<string | null>(null);
   const [selectedSessionId, setSelectedSessionId] = useState<string | null>(null);
@@ -66,6 +66,7 @@ function Session() {
       : allSessions.filter((session: any) => session.date === selectedDate);
 
   const totalSessionsCount = SessionData ? SessionData.reduce((total, day) => total + day.sessions.length, 0) : 0;
+  const studentCount = StudentData ? StudentData.length : 0;
 
   
 
@@ -302,7 +303,7 @@ function Session() {
                     </Group>
                     <Group gap="xs">
                       <Badge size="xs" variant="light">
-                        {totalSessionsCount} Total
+                        {studentCount} Total
                       </Badge>
                      
                     </Group>

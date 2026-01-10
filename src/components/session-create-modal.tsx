@@ -4,7 +4,6 @@ import { Button, Group, Modal, Select, TextInput } from "@mantine/core";
 import { DatePickerInput, TimePicker } from "@mantine/dates";
 import { useForm } from "@mantine/form";
 import { Users } from "lucide-react";
-import { useNavigate } from "react-router-dom";
 
 function getDayOfWeek(dateString: string | null) {
   if (!dateString)
@@ -51,7 +50,6 @@ function SessionCreateModal({
   });
 
   const { mutateAsync: createSession, isPending } = useCreateSessionMutation();
-  const navigate = useNavigate();
   const handleClose = () => {
     form.reset();
     onClose();

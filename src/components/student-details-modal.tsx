@@ -11,7 +11,7 @@ import {
 } from "@mantine/core";
 import { CheckCircle, Mail, Phone, User } from "lucide-react";
 
-type Student = {
+export type Student = {
   id: string;
   fullName: string;
   base64: string | null;

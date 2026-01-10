@@ -1,5 +1,5 @@
 import CsvUploader from '@/components/csv-uploader';
-import { Group, Stack, Title, Text, Card, Table } from '@mantine/core'
+import { Group, Stack, Text, Title } from '@mantine/core';
 
 
 

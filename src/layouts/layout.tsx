@@ -1,29 +1,28 @@
 import {
   AppShell,
+  Avatar,
   Box,
-  Button,
+  Center,
   Group,
+  Loader,
   Menu,
   rem,
   Stack,
   Text,
   UnstyledButton,
-  useMantineTheme,
-  Loader,
-  Avatar,
-  Center,
+  useMantineTheme
 } from "@mantine/core";
 import { Notifications } from "@mantine/notifications";
 import {
   CalendarClock,
   GraduationCap,
   LayoutDashboard,
+  LogOut,
   UserCog,
   Users,
-  LogOut,
 } from "lucide-react";
-import { Link, Outlet, useLocation, useNavigate } from "react-router-dom";
 import { useState } from "react";
+import { Link, Outlet, useLocation, useNavigate } from "react-router-dom";
 
 const data = [
   { link: "/", label: "Dashboard", icon: LayoutDashboard },

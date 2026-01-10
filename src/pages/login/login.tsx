@@ -1,38 +1,37 @@
-import React, { use } from "react";
 import {
-  TextInput,
-  PasswordInput,
-  Button,
-  Paper,
-  Title,
-  Container,
-  Group,
-  Stack,
   Box,
-  Text,
-  Divider,
+  Button,
+  Container,
   Grid,
+  Group,
+  Paper,
+  PasswordInput,
+  Stack,
+  Text,
+  TextInput,
+  Title
 } from "@mantine/core";
 import { useForm } from "@mantine/form";
-import { useNavigate } from "react-router-dom";
 import {
-  Mail,
-  Lock,
-  LogIn,
-  ShieldCheck,
-  GraduationCap,
-  Eye,
-  EyeOff,
   BookOpen,
-  Users,
   Calendar,
   Clock,
+  Eye,
+  EyeOff,
+  GraduationCap,
+  Lock,
+  LogIn,
+  Mail,
+  ShieldCheck,
+  Users,
 } from "lucide-react";
+import React from "react";
+import { useNavigate } from "react-router-dom";
 import { useAdminLoginMutation } from "./query";
 
 const Login = () => {
   const [loading, setLoading] = React.useState(false);
-  const { mutateAsync: AdminLogin, isPending } = useAdminLoginMutation();
+  const { mutateAsync: AdminLogin, } = useAdminLoginMutation();
 
   const form = useForm({
     initialValues: {
