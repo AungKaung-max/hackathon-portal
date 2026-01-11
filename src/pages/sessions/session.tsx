@@ -27,7 +27,6 @@ import {
   BookOpen,
   Calendar,
   Clock,
-  Edit,
   Filter,
   MoreVertical,
   PlayCircle,
@@ -79,10 +78,10 @@ function Session() {
 
   const studentCount = StudentData ? StudentData.length : 0;
 
-  const handleOpenEdit = (session: any) => {
-    setSessionToEdit(session);
-    editModal.open();
-  };
+  // const handleOpenEdit = (session: any) => {
+  //   setSessionToEdit(session);
+  //   editModal.open();
+  // };
 
   const handleOpenDelete = (session: any) => {
     setSessionToDelete(session);
@@ -377,9 +376,9 @@ function Session() {
                           size="sm"
                           style={{ cursor: "pointer" }}
                           onClick={() => {
-                              setSelectedSessionId(session.id);
-                              attendanceModal.open();
-                            }}
+                            setSelectedSessionId(session.id);
+                            attendanceModal.open();
+                          }}
                         >
                           +
                           {StudentData.length - 5}

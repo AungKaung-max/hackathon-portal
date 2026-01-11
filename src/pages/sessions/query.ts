@@ -41,7 +41,7 @@ export function useDeleteSessionMutation() {
   return useMutation({
     mutationFn: async (sessionId: string) =>
       deleteSession(sessionId),
-    onSuccess: (response) => {
+    onSuccess: () => {
       console.log("DeleteSessionSuccess!");
       queryClient.invalidateQueries({ queryKey: ["sessions-all"] });
       notifications.show({
