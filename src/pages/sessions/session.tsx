@@ -1,6 +1,8 @@
 import AttendanceViewModal from "@/components/attendance-view-modal";
 import SessionCreateModal from "@/components/session-create-modal";
+import SessionEditModal from "@/components/session-edit-modal"; // Assuming you have this
 import {
+  ActionIcon,
   Avatar,
   Badge,
   Box,
@@ -10,6 +12,8 @@ import {
   Flex,
   Group,
   Loader,
+  Menu,
+  Modal,
   Paper,
   Select,
   SimpleGrid,
@@ -23,27 +27,36 @@ import {
   BookOpen,
   Calendar,
   Clock,
+  Edit,
   Filter,
+  MoreVertical,
   PlayCircle,
   Plus,
   Tag,
+  Trash2,
   UserCheck,
   Users,
   Video
 } from "lucide-react";
 import { useState } from "react";
 import { useGetAllStudents } from "../students/query";
-import { useGetAllSessions } from "./query";
+import { useDeleteSessionMutation, useGetAllSessions } from "./query";
 
 function Session() {
   const [openedSession, sessionModal] = useDisclosure(false);
   const [openedAttendance, attendanceModal] = useDisclosure(false);
+  const [openedEdit, editModal] = useDisclosure(false);
+  const [openedDelete, deleteModal] = useDisclosure(false);
+
   const { data: SessionData, isPending: SessionIsPending } =
     useGetAllSessions();
-  const { data: StudentData, } =
-    useGetAllStudents();
+  const { data: StudentData } = useGetAllStudents();
+  const { mutateAsync: deleteSession, isPending: isDeleting } = useDeleteSessionMutation();
   const [selectedDate, setSelectedDate] = useState<string | null>(null);
   const [selectedSessionId, setSelectedSessionId] = useState<string | null>(null);
+  const [sessionToEdit, setSessionToEdit] = useState<any>(null);
+  const [sessionToDelete, setSessionToDelete] = useState<any>(null);
+
   let allSessions: any = [];
   if (SessionData) {
     allSessions = SessionData.flatMap(dayData =>
@@ -51,7 +64,6 @@ function Session() {
         ...session,
         day: dayData.day,
         date: dayData.date,
-        // dayOfWeek: dayData.dayOfWeek,
       })),
     );
   }
@@ -67,7 +79,26 @@ function Session() {
 
   const studentCount = StudentData ? StudentData.length : 0;
 
-  
+  const handleOpenEdit = (session: any) => {
+    setSessionToEdit(session);
+    editModal.open();
+  };
+
+  const handleOpenDelete = (session: any) => {
+    setSessionToDelete(session);
+    deleteModal.open();
+  };
+
+  const handleDelete = () => {
+    if (sessionToDelete?.id) {
+      setTimeout(async () => {
+        await deleteSession(sessionToDelete.id);
+        deleteModal.close();
+        setSessionToDelete(null);
+      }, 500);
+
+    }
+  };
 
   return (
     <Stack gap="xl">
@@ -128,7 +159,6 @@ function Session() {
       )}
 
       {/* Sessions Grid */}
-
       {!SessionIsPending && SessionData && (
         <SimpleGrid cols={{ base: 1, sm: 2, lg: 3 }} spacing="lg">
           {filteredSessions.map((session: any) => (
@@ -156,7 +186,7 @@ function Session() {
                       style={{ color: "var(--mantine-color-gray-6)" }}
                     />
                     <Text size="sm" c="dimmed">
-                      {session.date} 
+                      {session.date}
                     </Text>
                   </Group>
                 </Stack>
@@ -172,39 +202,39 @@ function Session() {
                     leftSection={
                       session.deliveryType === "live"
                         ? (
-                            <PlayCircle size={12} style={{ marginRight: 4 }} />
-                          )
+                          <PlayCircle size={12} style={{ marginRight: 4 }} />
+                        )
                         : (
-                            <Video size={12} style={{ marginRight: 4 }} />
-                          )
+                          <Video size={12} style={{ marginRight: 4 }} />
+                        )
                     }
                   >
                     {session.deliveryType}
                   </Badge>
 
-                  {/* <Menu shadow="md" width={150}>
+                  <Menu shadow="md" width={150}>
                     <Menu.Target>
                       <ActionIcon variant="subtle" color="gray" size="sm">
                         <MoreVertical size={16} />
                       </ActionIcon>
                     </Menu.Target>
                     <Menu.Dropdown>
-                      <Menu.Item
+                      {/* <Menu.Item
                         leftSection={<Edit size={14} />}
-                        onClick={() => console.log("Edit", session.id)}
+                        onClick={() => handleOpenEdit(session)}
                       >
                         Edit
                       </Menu.Item>
-                      <Menu.Divider />
+                      <Menu.Divider /> */}
                       <Menu.Item
                         leftSection={<Trash2 size={14} />}
                         color="red"
-                        onClick={() => console.log("delete", session.id)}
+                        onClick={() => handleOpenDelete(session)}
                       >
                         Delete
                       </Menu.Item>
                     </Menu.Dropdown>
-                  </Menu> */}
+                  </Menu>
                 </Flex>
               </Flex>
 
@@ -313,7 +343,6 @@ function Session() {
                       <Badge size="xs" variant="light">
                         {studentCount} Total
                       </Badge>
-                     
                     </Group>
                   </Group>
 
@@ -357,25 +386,86 @@ function Session() {
                       )}
                     </Group>
                   )}
-
                 </Paper>
-                {/* Attendance Section */}
               </Stack>
             </Card>
           ))}
         </SimpleGrid>
       )}
 
-      {/* model over Layout for add session */}
-
+      {/* Modals */}
       <SessionCreateModal opened={openedSession} onClose={sessionModal.close} />
 
       <AttendanceViewModal
         opened={openedAttendance}
         onClose={attendanceModal.close}
         sessionId={selectedSessionId}
-
       />
+
+      {/* Edit Modal */}
+      {sessionToEdit && (
+        <SessionEditModal
+          opened={openedEdit}
+          onClose={() => {
+            editModal.close();
+            setSessionToEdit(null);
+          }}
+          session={sessionToEdit}
+        />
+      )}
+
+      {/* Delete Confirmation Modal */}
+      <Modal
+        opened={openedDelete}
+        onClose={() => {
+          if (!isDeleting) {
+            deleteModal.close();
+            setSessionToDelete(null);
+          }
+        }}
+        title="Delete Session"
+        centered
+        overlayProps={{
+          backgroundOpacity: 0.55,
+          blur: 3,
+        }}
+      >
+        <Stack gap="md">
+          <Text>
+            Are you sure you want to delete the session "
+            <Text component="span" fw={600}>
+              {sessionToDelete?.name}
+            </Text>
+            "?
+          </Text>
+          <Text size="sm" c="dimmed">
+            This will permanently remove the session and all associated attendance records.
+            This action cannot be undone.
+          </Text>
+
+          <Group justify="flex-end" mt="xl">
+            <Button
+              variant="default"
+              onClick={() => {
+                deleteModal.close();
+                setSessionToDelete(null);
+              }}
+              disabled={isDeleting}
+            >
+              Cancel
+            </Button>
+            <Button
+              onClick={handleDelete}
+              loading={isDeleting}
+              variant="light"
+              color="red"
+              leftSection={<Trash2 size={16} />}
+            >
+              {isDeleting ? <Loader size="sm" /> : "Delete Session"}
+            </Button>
+          </Group>
+        </Stack>
+      </Modal>
     </Stack>
   );
 }
