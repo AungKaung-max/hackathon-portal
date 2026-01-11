@@ -376,7 +376,10 @@ function Session() {
                           variant="subtle"
                           size="sm"
                           style={{ cursor: "pointer" }}
-                          onClick={attendanceModal.open}
+                          onClick={() => {
+                              setSelectedSessionId(session.id);
+                              attendanceModal.open();
+                            }}
                         >
                           +
                           {StudentData.length - 5}
